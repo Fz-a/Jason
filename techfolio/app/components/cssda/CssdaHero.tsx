@@ -3,64 +3,21 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-import { avatarDisplaySrc } from "../../lib/avatar";
 import { useLocale } from "../../lib/i18n";
 import { CONTACT_EMAIL, SOCIAL_LINKS } from "../ContactSection";
 
 const STUDIO_TAP_COUNT = 5;
 const STUDIO_TAP_WINDOW_MS = 1400;
 
-const DISCIPLINES = [
-	"Electronics",
-	"Embedded",
-	"Robotics",
-	"AI",
-	"UAV",
+const CAPABILITIES = [
+	{ num: "01", label: "HARDWARE", detail: "PCB · Altium · SMT" },
+	{ num: "02", label: "EMBEDDED", detail: "STM32 · ESP32 · RTOS" },
+	{ num: "03", label: "ROBOTICS & AI", detail: "ROS · Jetson · UAV" },
 ] as const;
-
-function DomainRing({
-	label,
-	stack,
-	icon,
-}: {
-	label: string;
-	stack: string;
-	icon: "hardware" | "embedded" | "robotics";
-}) {
-	return (
-		<div className="group flex flex-col items-center text-center">
-			<div className="flex h-[52px] w-[52px] items-center justify-center rounded-full border-[1.6px] border-[#1E1E1E] bg-[#F4F3EF]/70 text-[#1E1E1E] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:bg-[#1E1E1E] group-hover:text-[#F4F3EF]">
-				{icon === "hardware" ? (
-					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-						<rect x="6" y="6" width="12" height="12" rx="1.5" />
-						<rect x="9.5" y="9.5" width="5" height="5" />
-						<path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
-					</svg>
-				) : icon === "embedded" ? (
-					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-						<path d="M4 17l6-6-6-6" />
-						<path d="M12 19h8" />
-					</svg>
-				) : (
-					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-						<circle cx="12" cy="12" r="3" />
-						<path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
-					</svg>
-				)}
-			</div>
-			<p className="mt-3 text-[0.6rem] font-extrabold uppercase tracking-[0.22em] text-[#1E1E1E]">
-				{label}
-			</p>
-			<p className="mt-1 text-[0.66rem] tracking-[0.06em] text-[#5C5B56]">
-				{stack}
-			</p>
-		</div>
-	);
-}
 
 function PortfolioSeal() {
 	return (
-		<div className="relative flex h-[94px] w-[94px] items-center justify-center sm:h-[106px] sm:w-[106px]">
+		<div className="relative flex h-[92px] w-[92px] items-center justify-center sm:h-[104px] sm:w-[104px]">
 			<svg
 				viewBox="0 0 120 120"
 				className="cssda-seal-spin h-full w-full text-[#1E1E1E]"
@@ -150,54 +107,29 @@ export function CssdaHero({
 				</button>
 			</div>
 
-			{/* Asymmetric CSSDA overlapping hero composition — Cartoon Avatar First */}
+			{/* Asymmetric CSSDA overlapping hero composition — Pure Visual Portrait Left, Single Identity Column Right */}
 			<div className="relative mt-5 lg:pl-[5%]">
-				{/* Top row: Editorial Cartoon Avatar Showcase Frame + Right Seal & Identity */}
 				<div className="pointer-events-none relative z-20 grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1.62fr)_minmax(240px,0.75fr)] lg:gap-12">
-					{/* Left: Crisp Editorial Portrait Frame featuring Jason's cartoon avatar */}
-					<div className="pointer-events-auto relative overflow-hidden border border-[#1E1E1E]/8 bg-[#FAF9F6] shadow-[0_22px_54px_rgba(30,30,30,0.12)] sm:aspect-[16/10]">
-						<div className="grid h-full w-full grid-cols-1 items-center gap-6 px-7 py-8 sm:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] sm:gap-6 sm:px-10 sm:py-9 lg:px-12">
-							{/* Left typographic intro inside the showcase frame */}
-							<div className="order-2 text-center sm:order-1 sm:text-left">
-								<p className="text-[0.62rem] font-bold uppercase tracking-[0.28em] text-[#6E6D68]">
-									{t("hero.hello")}, {t("hero.iam")}
-								</p>
-								<h1 className="mt-3 text-[2.25rem] font-extrabold leading-[0.98] tracking-[-0.03em] text-[#1E1E1E] sm:text-[2.75rem] lg:text-[3.1rem]">
-									Jason
-									<span className="block">Chen.</span>
-								</h1>
-								<p className="mt-4 max-w-[20rem] text-[0.84rem] italic leading-[1.68] text-[#4A4945] sm:mx-0 mx-auto">
-									{t("hero.blurb")}
-								</p>
-								<p className="mt-5 text-[0.58rem] font-bold uppercase tracking-[0.22em] text-[#6E6D68]">
-									{DISCIPLINES.join(" · ")}
-								</p>
-							</div>
-
-							{/* Right: Jason's Cartoon Avatar in clean circular gallery frame */}
-							<div className="order-1 flex items-center justify-center sm:order-2">
-								<div className="group relative aspect-square w-[190px] overflow-hidden rounded-full border border-[#1E1E1E]/14 bg-white shadow-[0_14px_34px_rgba(30,30,30,0.08)] sm:w-[230px] lg:w-[270px]">
-									<Image
-										src={avatarDisplaySrc("home")}
-										alt="Jason Chen cartoon portrait"
-										fill
-										priority
-										sizes="(max-width: 640px) 190px, 270px"
-										className="object-cover object-[48%_26%] scale-[1.06] transition duration-700 group-hover:scale-[1.1]"
-									/>
-								</div>
-							</div>
-						</div>
+					{/* Left: Pure, uncluttered editorial cartoon portrait canvas (zero repeated bio text) */}
+					<div className="pointer-events-auto group relative aspect-[16/10] w-full overflow-hidden border border-[#1E1E1E]/8 bg-[#FAF9F6] shadow-[0_22px_54px_rgba(30,30,30,0.12)]">
+						<Image
+							src="/avatar.webp"
+							alt="Jason Chen cartoon portrait"
+							fill
+							priority
+							sizes="(max-width: 1024px) 100vw, 760px"
+							className="object-contain object-top origin-top scale-[1.18] brightness-[1.03] contrast-[1.03] mix-blend-multiply transition duration-700 group-hover:scale-[1.21]"
+						/>
 					</div>
 
-					{/* Right Top Column: Circular Seal + Role / Location + Direct Actions */}
+					{/* Right Top Column: Circular Seal + Single Clean Identity Block */}
 					<div className="pointer-events-auto flex flex-row items-center justify-between gap-6 lg:flex-col lg:items-start lg:pt-1">
 						<PortfolioSeal />
 
 						<div className="lg:mt-3">
-							<p className="text-[1.3rem] font-extrabold leading-tight tracking-[-0.02em] text-[#1E1E1E] sm:text-[1.45rem]">
+							<h1 className="text-[1.4rem] font-extrabold leading-tight tracking-[-0.02em] text-[#1E1E1E] sm:text-[1.6rem]">
 								Jason Chen
-							</p>
+							</h1>
 							<p className="mt-1 text-[0.86rem] font-semibold text-[#1E1E1E]/80">
 								{t("hero.role")}
 							</p>
@@ -226,16 +158,15 @@ export function CssdaHero({
 					</div>
 				</div>
 
-				{/* Overlapping Warm Greige (#E1DDD3) Bio & Capability Strip */}
+				{/* Overlapping Warm Greige (#E1DDD3) Panel: One Concise Bio + Clean Typographic Index Bar */}
 				<div className="relative z-10 mt-6 bg-[#E1DDD3] px-6 py-7 sm:px-10 sm:py-9 lg:ml-[22%] lg:-mt-[10.5rem] lg:pt-7 xl:ml-[24%] xl:-mt-[11rem] xl:pt-8">
-					{/* Right-side editorial note + social/email shortcuts */}
+					{/* Right-side concise editorial intro + compact action links */}
 					<div className="lg:ml-auto lg:w-[39%] xl:w-[37%]">
-						<p className="line-clamp-3 text-[0.82rem] italic leading-[1.68] text-[#3A3936]">
-							Engineering across the whole stack, from PCB bring-up and embedded
-							control to intelligent robotics and low-altitude UAV systems.
+						<p className="text-[0.83rem] italic leading-[1.7] text-[#3A3936]">
+							{t("hero.blurb")}
 						</p>
 
-						<div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.6rem] font-bold uppercase tracking-[0.2em]">
+						<div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.58rem] font-bold uppercase tracking-[0.2em]">
 							<button
 								type="button"
 								onClick={() => {
@@ -243,9 +174,9 @@ export function CssdaHero({
 									setCopiedEmail(true);
 									window.setTimeout(() => setCopiedEmail(false), 1800);
 								}}
-								className="cursor-pointer border border-[#1E1E1E]/25 bg-[#F4F3EF]/70 px-2.5 py-1 text-[#1E1E1E] transition hover:bg-[#1E1E1E] hover:text-[#F4F3EF]"
+								className="cursor-pointer border border-[#1E1E1E]/25 bg-[#F4F3EF]/75 px-2.5 py-1 text-[#1E1E1E] transition hover:bg-[#1E1E1E] hover:text-[#F4F3EF]"
 							>
-								{copiedEmail ? "EMAIL COPIED ✓" : "COPY EMAIL"}
+								{copiedEmail ? "COPIED ✓" : "COPY EMAIL"}
 							</button>
 							{SOCIAL_LINKS.map((link) => (
 								<a
@@ -261,34 +192,41 @@ export function CssdaHero({
 						</div>
 					</div>
 
-					{/* Bottom 4-column Capability Strip */}
-					<div className="mt-7 grid grid-cols-2 gap-6 border-t border-[#1E1E1E]/10 pt-7 sm:grid-cols-4 lg:mt-8 lg:border-t-0 lg:pt-2">
-						<DomainRing
-							label="HARDWARE"
-							stack="PCB · Altium · SMT"
-							icon="hardware"
-						/>
-						<DomainRing
-							label="EMBEDDED"
-							stack="STM32 · ESP32 · RTOS"
-							icon="embedded"
-						/>
-						<DomainRing
-							label="ROBOTICS & AI"
-							stack="ROS · Jetson · UAV"
-							icon="robotics"
-						/>
+					{/* Bottom 4-column Pure Swiss Typographic Capability Bar (replaces clunky circle icons) */}
+					<div className="mt-8 grid grid-cols-2 gap-y-6 border-t border-[#1E1E1E]/12 pt-7 sm:grid-cols-4 lg:mt-10 lg:border-t-0 lg:pt-4">
+						{CAPABILITIES.map((cap, idx) => (
+							<div
+								key={cap.label}
+								className={`flex flex-col justify-between px-1 sm:px-5 ${
+									idx > 0 ? "sm:border-l sm:border-[#1E1E1E]/12" : "sm:pl-0"
+								}`}
+							>
+								<span className="font-mono text-[0.62rem] font-semibold tracking-[0.18em] text-[#6E6D68]">
+									{cap.num}
+								</span>
+								<div className="mt-2.5">
+									<p className="text-[0.68rem] font-extrabold uppercase tracking-[0.22em] text-[#1E1E1E]">
+										{cap.label}
+									</p>
+									<p className="mt-1 text-[0.68rem] tracking-[0.04em] text-[#5C5B56]">
+										{cap.detail}
+									</p>
+								</div>
+							</div>
+						))}
 
-						<div className="flex flex-col items-center justify-center text-center">
-							<p className="text-[1.7rem] font-extrabold leading-none tracking-[-0.02em] text-[#1E1E1E]">
-								{totalProjects}+
-							</p>
-							<p className="mt-2.5 text-[0.6rem] font-extrabold uppercase tracking-[0.24em] text-[#1E1E1E]">
-								SHIPPED & LAB BUILDS
-							</p>
-							<p className="mt-1 text-[0.62rem] tracking-[0.06em] text-[#5C5B56]">
-								Board to Field
-							</p>
+						<div className="flex flex-col justify-between px-1 sm:border-l sm:border-[#1E1E1E]/12 sm:px-5">
+							<span className="font-mono text-[0.62rem] font-semibold tracking-[0.18em] text-[#6E6D68]">
+								INDEX
+							</span>
+							<div className="mt-2">
+								<p className="text-[1.45rem] font-extrabold leading-none tracking-[-0.02em] text-[#1E1E1E]">
+									{totalProjects}+
+								</p>
+								<p className="mt-1.5 text-[0.6rem] font-bold uppercase tracking-[0.2em] text-[#5C5B56]">
+									SHIPPED & LAB BUILDS
+								</p>
+							</div>
 						</div>
 					</div>
 				</div>
