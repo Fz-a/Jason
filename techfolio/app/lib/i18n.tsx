@@ -6,13 +6,15 @@ import {
 	useContext,
 	useEffect,
 	useMemo,
+	useSyncExternalStore,
 	type ReactNode,
 } from "react";
 
-/** The site is English-only; kept as a named type so call sites stay readable. */
-export type Locale = "en";
+export type Locale = "en" | "zh";
 
 type Dict = Record<string, string>;
+
+const STORAGE_KEY = "jason-techfolio-locale";
 
 const en: Dict = {
 	"nav.archive": "Archive",
@@ -21,9 +23,11 @@ const en: Dict = {
 	"music.loading": "Loading player…",
 	"music.unavailable": "Folia is not running on this machine",
 	"music.guide.title": "How to start the music player",
-	"music.guide.intro": "Folia runs locally on your computer. Start it once, then this page plays music directly inside the site. Other devices (without Folia) will always show this guide instead.",
+	"music.guide.intro":
+		"Folia runs locally on your computer. Start it once, then this page plays music directly inside the site. Other devices (without Folia) will always show this guide instead.",
 	"music.guide.step1.title": "Install Node 24",
-	"music.guide.step1.body": "Folia needs Node 24 or newer. Download it from nodejs.org, or via nvm-windows / Volta.",
+	"music.guide.step1.body":
+		"Folia needs Node 24 or newer. Download it from nodejs.org, or via nvm-windows / Volta.",
 	"music.guide.step2.title": "Clone & install",
 	"music.guide.step2.body": "Open a terminal (PowerShell/CMD) and run:",
 	"music.guide.step3.title": "Start Folia",
@@ -85,7 +89,8 @@ const en: Dict = {
 	"core.open.collection": "Open collection",
 	"core.collection": "Collection",
 	"core.nav": "Projects",
-	"core.diy.lede": "Nine builds from the same desk — open the wall, then tap a tile.",
+	"core.diy.lede":
+		"Nine builds from the same desk — open the wall, then tap a tile.",
 	"core.group.work": "Work",
 	"core.group.companies": "Companies",
 	"core.group.university": "University",
@@ -127,7 +132,7 @@ const en: Dict = {
 	"archive.prompt": "Projects · Work · Experiments · Activities",
 	"archive.title": "Full Project Archive",
 	"archive.cta": "Full project archive",
-	"archive.back": "Back to story",
+	"archive.back": "Back to home",
 	"archive.page.blurb":
 		"Chronological engineering journey — companies, university projects, make and society. For post-presentation exploration.",
 	"conn.kicker": "02 — Direction",
@@ -167,7 +172,8 @@ const en: Dict = {
 	"goal.grad.lede":
 		"Not a checklist of scores — a complete foundation for research: papers, academics, language, and the discipline to go further.",
 	"goal.g1.title": "Publish Papers",
-	"goal.g1.body": "Build real research experience and produce academic publications.",
+	"goal.g1.body":
+		"Build real research experience and produce academic publications.",
 	"goal.g2.title": "CET-6 550+",
 	"goal.g2.body": "Reach CET-6 score of 550 or above.",
 	"goal.g3.title": "IELTS 6.5",
@@ -242,8 +248,7 @@ const en: Dict = {
 		"Explore how UAVs can perceive crops, terrain and environmental conditions using onboard sensing and AI.",
 	"research.d3.title": "Autonomous Operation",
 	"research.d3.tech": "Robotics + Path Planning",
-	"research.d3.body":
-		"Explore autonomous navigation, planning and task execution.",
+	"research.d3.body": "Explore autonomous navigation, planning and task execution.",
 	"research.d4.title": "Air–Ground Collaboration",
 	"research.d4.tech": "UAV + Ground IoT / AGV",
 	"research.d4.body":
@@ -253,8 +258,7 @@ const en: Dict = {
 		"How can UAVs, precise positioning, edge AI and ground sensing systems work together to support autonomous agricultural operations?",
 	"fit.kicker": "05 — Research Fit",
 	"fit.title": "Why this supervisor.",
-	"fit.logic":
-		"YOUR RESEARCH + MY EXPERIENCE → POTENTIAL RESEARCH CONNECTION",
+	"fit.logic": "YOUR RESEARCH + MY EXPERIENCE → POTENTIAL RESEARCH CONNECTION",
 	"fit.blurb":
 		"Customize techfolio/app/lib/research-fit.ts before each meeting. Only verified supervisor information.",
 	"fit.mine": "My Experience",
@@ -290,7 +294,8 @@ const en: Dict = {
 	"journey.peek": "Open",
 	"journey.brief": "Brief",
 	"journey.close": "Close",
-	"journey.end": "Still making — toward intelligent systems and low-altitude tech.",
+	"journey.end":
+		"Still making — toward intelligent systems and low-altitude tech.",
 	"journey.end.sub": "The path continues.",
 	"journey.lightbox.hint": "Scroll to zoom · click outside to close",
 	"exp.kicker": "Experience",
@@ -322,11 +327,217 @@ const en: Dict = {
 	"contact.locationLabel": "Location",
 	"contact.city": "Foshan, Guangdong",
 	"contact.profiles": "Profiles",
+
+	/* ── CSSDA Homepage & Shared Chrome ── */
+	"cssda.nav.featured": "FEATURED",
+	"cssda.nav.projects": "PROJECTS",
+	"cssda.nav.about": "ABOUT",
+	"cssda.nav.archive": "ARCHIVE",
+	"cssda.nav.contact": "CONTACT",
+	"cssda.drawer.home": "HOME",
+	"cssda.drawer.featured": "FEATURED WORKS",
+	"cssda.drawer.projects": "ALL PROJECTS",
+	"cssda.drawer.about": "ABOUT & RESEARCH",
+	"cssda.drawer.cli": "INTERACTIVE CLI",
+	"cssda.drawer.archive": "ARCHIVE",
+	"cssda.drawer.contact": "CONTACT",
+	"cssda.drawer.private": "PRIVATE SPACES (PASSWORD)",
+	"cssda.drawer.introduce": "INTRODUCE",
+	"cssda.drawer.jupyter": "JUPYTER",
+	"cssda.drawer.lowAltitude": "LOW-ALTITUDE",
+	"cssda.drawer.studio": "STUDIO",
+	"cssda.search.label": "SEARCH",
+	"cssda.search.placeholder":
+		"Type keyword (RTK, AGV, UAV, Jetson, CVTE, Smart Helmet) and press Enter...",
+	"cssda.search.found": "FOUND ↓",
+	"cssda.search.clear": "CLEAR",
+	"cssda.search.close": "CLOSE",
+	"cssda.hero.kicker": "ENGINEERING PORTFOLIO · 2026",
+	"cssda.hero.role": "Electronic Engineer",
+	"cssda.hero.location": "GUANGDONG, CHINA",
+	"cssda.hero.bio":
+		"Building systems across electronics, embedded firmware, robotics, and edge AI — from circuit board to field deployment.",
+	"cssda.hero.motto": "Useful when needed. Quiet when not.",
+	"cssda.cap.hardware": "HARDWARE",
+	"cssda.cap.embedded": "EMBEDDED",
+	"cssda.cap.robotics": "ROBOTICS",
+	"cssda.cap.ai": "EDGE AI",
+	"cssda.grid.featured": "FEATURED WORKS",
+	"cssda.grid.more": "MORE WORKS",
+	"cssda.grid.selected": "SELECTED WORKS",
+	"cssda.grid.view": "VIEW →",
+	"cssda.grid.flagship": "★ FLAGSHIP",
+	"cssda.grid.caseStudy": "CASE STUDY",
+	"cssda.grid.empty": "NO MATCHING PROJECTS",
+	"cssda.grid.reset": "RESET FILTERS",
+	"cssda.grid.showMore": "SHOW MORE",
+	"cssda.grid.showLess": "SHOW LESS",
+	"cssda.grid.archive": "CHRONOLOGICAL ARCHIVE ↗",
+	"cssda.grid.prev": "← PREV",
+	"cssda.grid.next": "NEXT →",
+	"cssda.grid.close": "CLOSE ×",
+	"cssda.grid.workbench": "WORKBENCH",
+	"cssda.filter.all": "ALL",
+	"cssda.filter.work": "WORK",
+	"cssda.filter.companies": "COMPANIES",
+	"cssda.filter.university": "UNIVERSITY",
+	"cssda.filter.diy": "MAKE",
+	"cssda.filter.society": "SOCIETY",
+	"cssda.banner.title": "BOARD TO FIELD",
+	"cssda.banner.cli": "INTERACTIVE CLI",
+	"cssda.footer.contact": "CONTACT",
+	"cssda.footer.location": "GUANGDONG, CHINA",
+	"cssda.footer.sayHello": "SAY HELLO",
+	"cssda.footer.motto": "BUILD USEFUL. STAY CURIOUS.",
+	"cssda.footer.stampBadge": "OPEN",
+	"cssda.footer.stampTitle": "OPEN TO BUILD",
+	"cssda.footer.stampSub": "HW · EMB · ROBOTICS · AI",
+	"gate.title": "Password required",
+	"gate.placeholder": "Enter password",
+	"gate.error": "Wrong password, try again",
+	"gate.enter": "Enter",
 };
 
-const dictionaries: Record<Locale, Dict> = { en };
+const zh: Dict = {
+	...en,
+	"nav.archive": "归档",
+	"nav.cv": "简历",
+	"nav.music": "音乐",
+	"story.01": "项目",
+	"story.02": "探索",
+	"story.03": "目标",
+	"story.04": "下一步",
+	"hero.role": "电子工程师",
+	"hero.projects": "项目",
+	"hero.contact": "联系",
+	"hero.resume": "简历",
+	"hero.scroll": "滚动浏览",
+	"about.kicker": "关于",
+	"about.heading": "从硬件电路到智能系统。",
+	"about.body1":
+		"专注于电子硬件、嵌入式系统、机器人与边缘 AI 的全栈工程实践——从电路板到外场落地。",
+	"core.open": "查看简报",
+	"core.open.collection": "打开合集",
+	"core.collection": "合集",
+	"core.nav": "项目",
+	"core.diy.lede": "同一张工作台上的九件造物——打开作品墙，点击单件细看。",
+	"core.group.work": "工作",
+	"core.group.companies": "履历",
+	"core.group.university": "校园",
+	"core.group.diy": "造物",
+	"core.group.society": "实践",
+	"archive.kicker": "完整项目归档",
+	"archive.prompt": "项目 · 工作 · 实验 · 实践",
+	"archive.title": "完整项目归档",
+	"archive.cta": "完整项目归档",
+	"archive.back": "返回首页",
+	"archive.page.blurb":
+		"按时间脉络记录的工程旅程——公司履历、校园项目、个人造物与社会实践，适合会后延展浏览。",
+	"journey.kicker": "归档",
+	"journey.title": "完整项目归档",
+	"journey.projects": "项目",
+	"journey.projects.whisper":
+		"从穿戴设备、工业 AGV 到农机 RTK——塑造工程路径的产品脉络。",
+	"journey.companies": "履历",
+	"journey.companies.whisper":
+		"纵横智能、视源 CVTE、摩尔创意——从硬核电路到交互体验的落地历练。",
+	"journey.make": "造物",
+	"journey.make.whisper": "智能头盔与工作台实验——本职工作之外的持续创造。",
+	"journey.society": "实践",
+	"journey.society.whisper": "社团、校园与志愿服务——实验室之外的协作与担当。",
+	"journey.peek": "打开",
+	"journey.brief": "简报",
+	"journey.close": "关闭",
+	"journey.end": "仍在创造——走向智能系统与低空技术。",
+	"journey.end.sub": "道路仍在延续。",
+	"journey.lightbox.hint": "滚轮缩放 · 点击空白处关闭",
+	"contact.kicker": "联系",
+	"contact.title": "一起造点有温度的东西。",
+	"contact.emailMe": "发送邮件",
+	"contact.connect": "社交主页",
+	"contact.email": "邮箱",
+	"contact.based": "所在地区",
+	"contact.location": "中国 · 广东",
+	"contact.locationLabel": "坐标",
+	"contact.city": "广东 · 佛山",
+	"contact.profiles": "主页",
+
+	/* ── CSSDA Homepage & Shared Chrome (Length-Locked for Zero Layout Shift) ── */
+	"cssda.nav.featured": "精选作品",
+	"cssda.nav.projects": "全部项目",
+	"cssda.nav.about": "工程视野",
+	"cssda.nav.archive": "时间归档",
+	"cssda.nav.contact": "联系我",
+	"cssda.drawer.home": "回到首页",
+	"cssda.drawer.featured": "精选代表作",
+	"cssda.drawer.projects": "全部项目",
+	"cssda.drawer.about": "工程视野与仿真",
+	"cssda.drawer.cli": "交互命令行",
+	"cssda.drawer.archive": "完整归档",
+	"cssda.drawer.contact": "联系方式",
+	"cssda.drawer.private": "私密空间（需口令）",
+	"cssda.drawer.introduce": "个人宣讲",
+	"cssda.drawer.jupyter": "JUPYTER 实验",
+	"cssda.drawer.lowAltitude": "低空专题",
+	"cssda.drawer.studio": "内容工坊",
+	"cssda.search.label": "搜索",
+	"cssda.search.placeholder":
+		"输入关键词（RTK、AGV、无人机、Jetson、CVTE、头盔）并回车…",
+	"cssda.search.found": "项匹配 ↓",
+	"cssda.search.clear": "清空",
+	"cssda.search.close": "关闭",
+	"cssda.hero.kicker": "工程作品集 · 2026",
+	"cssda.hero.role": "电子工程师",
+	"cssda.hero.location": "中国 · 广东",
+	"cssda.hero.bio":
+		"专注电子硬件、嵌入式固件、机器人与边缘 AI 系统工程——从电路板设计到真实外场落地。",
+	"cssda.hero.motto": "需要时可靠，不用时安静。",
+	"cssda.cap.hardware": "硬件系统",
+	"cssda.cap.embedded": "嵌入式",
+	"cssda.cap.robotics": "机器人",
+	"cssda.cap.ai": "边缘智能",
+	"cssda.grid.featured": "精选作品",
+	"cssda.grid.more": "更多作品",
+	"cssda.grid.selected": "筛选作品",
+	"cssda.grid.view": "查看详情 →",
+	"cssda.grid.flagship": "★ 代表作",
+	"cssda.grid.caseStudy": "项目案例",
+	"cssda.grid.empty": "暂无匹配项目",
+	"cssda.grid.reset": "重置筛选",
+	"cssda.grid.showMore": "展开更多",
+	"cssda.grid.showLess": "收起列表",
+	"cssda.grid.archive": "按时间浏览归档 ↗",
+	"cssda.grid.prev": "← 上一个",
+	"cssda.grid.next": "下一个 →",
+	"cssda.grid.close": "关闭 ×",
+	"cssda.grid.workbench": "工作台",
+	"cssda.filter.all": "全部",
+	"cssda.filter.work": "工作",
+	"cssda.filter.companies": "履历",
+	"cssda.filter.university": "校园",
+	"cssda.filter.diy": "造物",
+	"cssda.filter.society": "实践",
+	"cssda.banner.title": "从电路板到外场",
+	"cssda.banner.cli": "交互终端",
+	"cssda.footer.contact": "联系合作",
+	"cssda.footer.location": "中国 · 广东",
+	"cssda.footer.sayHello": "发封邮件",
+	"cssda.footer.motto": "造有用之物 · 保持好奇",
+	"cssda.footer.stampBadge": "开放",
+	"cssda.footer.stampTitle": "欢迎交流与共建",
+	"cssda.footer.stampSub": "硬件 · 嵌入式 · 机器人 · AI",
+	"gate.title": "需要访问口令",
+	"gate.placeholder": "输入访问口令",
+	"gate.error": "口令不正确，请重试",
+	"gate.enter": "进入",
+};
+
+const dictionaries: Record<Locale, Dict> = { en, zh };
 
 type LocaleContextValue = {
+	locale: Locale;
+	setLocale: (next: Locale) => void;
+	toggleLocale: () => void;
 	t: (key: string) => string;
 };
 
@@ -352,17 +563,75 @@ export function CopyOverrideProvider({
 	);
 }
 
+const localeListeners = new Set<() => void>();
+let currentLocaleCache: Locale | null = null;
+
+function readClientLocale(): Locale {
+	if (currentLocaleCache) return currentLocaleCache;
+	if (typeof window === "undefined") return "en";
+	try {
+		const saved = window.localStorage.getItem(STORAGE_KEY);
+		currentLocaleCache = saved === "zh" ? "zh" : "en";
+	} catch {
+		currentLocaleCache = "en";
+	}
+	return currentLocaleCache;
+}
+
+function subscribeLocale(listener: () => void) {
+	localeListeners.add(listener);
+	const onStorage = (e: StorageEvent) => {
+		if (e.key === STORAGE_KEY) {
+			currentLocaleCache = e.newValue === "zh" ? "zh" : "en";
+			listener();
+		}
+	};
+	window.addEventListener("storage", onStorage);
+	return () => {
+		localeListeners.delete(listener);
+		window.removeEventListener("storage", onStorage);
+	};
+}
+
+function writeClientLocale(next: Locale) {
+	currentLocaleCache = next;
+	try {
+		window.localStorage.setItem(STORAGE_KEY, next);
+	} catch {
+		// ignore storage errors
+	}
+	localeListeners.forEach((l) => l());
+}
+
 export function LocaleProvider({ children }: { children: ReactNode }) {
-	const value = useMemo<LocaleContextValue>(
-		() => ({
-			t: (key: string) => dictionaries.en[key] ?? key,
-		}),
-		[],
+	const locale = useSyncExternalStore<Locale>(
+		subscribeLocale,
+		readClientLocale,
+		() => "en",
 	);
 
 	useEffect(() => {
-		document.documentElement.lang = "en";
+		document.documentElement.lang = locale === "zh" ? "zh-CN" : "en";
+		document.documentElement.dataset.locale = locale;
+	}, [locale]);
+
+	const setLocale = useCallback((next: Locale) => {
+		writeClientLocale(next);
 	}, []);
+
+	const toggleLocale = useCallback(() => {
+		writeClientLocale(readClientLocale() === "en" ? "zh" : "en");
+	}, []);
+
+	const value = useMemo<LocaleContextValue>(
+		() => ({
+			locale,
+			setLocale,
+			toggleLocale,
+			t: (key: string) => dictionaries[locale][key] ?? dictionaries.en[key] ?? key,
+		}),
+		[locale, setLocale, toggleLocale],
+	);
 
 	return (
 		<LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>
@@ -376,8 +645,16 @@ export function useLocale() {
 		throw new Error("useLocale must be used within LocaleProvider");
 	}
 	const t = useCallback(
-		(key: string) => overrides[key] ?? ctx.t(key),
+		(key: string) =>
+			ctx.locale === "en"
+				? (overrides[key] ?? ctx.t(key))
+				: ctx.t(key),
 		[ctx, overrides],
 	);
-	return { t };
+	return {
+		locale: ctx.locale,
+		setLocale: ctx.setLocale,
+		toggleLocale: ctx.toggleLocale,
+		t,
+	};
 }

@@ -478,14 +478,14 @@ function SpineNode({ active }: { active?: boolean }) {
 		>
 			<span
 				className={`absolute inset-0 rounded-full transition-all duration-700 journey-ease ${
-					active ? "scale-100 bg-[#0F4C45]/18" : "scale-50 bg-transparent"
+					active ? "scale-100 bg-[#1E1E1E]/18" : "scale-50 bg-transparent"
 				}`}
 			/>
 			<span
 				className={`relative block rounded-full transition-all duration-500 journey-ease ${
 					active
-						? "h-3 w-3 bg-[#0F4C45]"
-						: "h-2.5 w-2.5 border border-[#0F4C45]/50 bg-[#F7F1E8]"
+						? "h-3 w-3 bg-[#1E1E1E]"
+						: "h-2.5 w-2.5 border border-[#1E1E1E]/50 bg-[#F4F3EF]"
 				}`}
 			/>
 		</span>
@@ -541,7 +541,7 @@ function BeatRow({
 					{beat.side === "left" ? moment("left") : (
 						<span
 							aria-hidden
-							className="block h-px w-12 max-w-[30%] bg-[#0F4C45]/08"
+							className="block h-px w-12 max-w-[30%] bg-[#1E1E1E]/08"
 						/>
 					)}
 				</div>
@@ -550,7 +550,7 @@ function BeatRow({
 						aria-hidden
 						className={`absolute top-1/2 h-px -translate-y-1/2 transition-all duration-700 journey-ease ${
 							beat.side === "left" ? "right-full" : "left-full"
-						} ${active ? "w-11 bg-[#0F4C45]/45" : "w-7 bg-[#0F4C45]/14"}`}
+						} ${active ? "w-11 bg-[#1E1E1E]/45" : "w-7 bg-[#1E1E1E]/14"}`}
 					/>
 					<SpineNode active={active} />
 				</div>
@@ -558,7 +558,7 @@ function BeatRow({
 					{beat.side === "right" ? moment("right") : (
 						<span
 							aria-hidden
-							className="block h-px w-12 max-w-[30%] bg-[#0F4C45]/08"
+							className="block h-px w-12 max-w-[30%] bg-[#1E1E1E]/08"
 						/>
 					)}
 				</div>
@@ -579,18 +579,18 @@ function StageBlock({ beat }: { beat: StageBeat }) {
 			className="relative z-[1] scroll-mt-28 flex flex-col items-center py-9 text-center sm:scroll-mt-32 sm:py-11"
 		>
 			<span className="flex h-4 w-4 shrink-0 items-center justify-center">
-				<span className="h-3 w-3 rounded-full border-[1.5px] border-[#0F4C45] bg-[#F7F1E8] shadow-[0_0_0_6px_#F7F1E8]" />
+				<span className="h-3 w-3 rounded-full border-[1.5px] border-[#1E1E1E] bg-[#F4F3EF] shadow-[0_0_0_6px_#F4F3EF]" />
 			</span>
 			<div className="relative mt-4 w-full max-w-[22rem] sm:max-w-[26rem]">
 				<span
 					aria-hidden
-					className="pointer-events-none absolute left-1/2 top-[-0.65rem] bottom-[-0.65rem] z-0 w-5 -translate-x-1/2 bg-[#F7F1E8]"
+					className="pointer-events-none absolute left-1/2 top-[-0.65rem] bottom-[-0.65rem] z-0 w-5 -translate-x-1/2 bg-[#F4F3EF]"
 				/>
 				<div className="journey-stage-frame relative z-[1] px-5 py-4 sm:px-7 sm:py-5">
-					<p className="font-mono text-[0.64rem] tracking-[0.28em] text-[#0F4C45]/55">
+					<p className="font-mono text-[0.64rem] tracking-[0.28em] text-[#1E1E1E]/55">
 						{beat.phase}
 					</p>
-					<h2 className="mt-1.5 text-[1.85rem] font-extrabold tracking-tight text-[#162b26] sm:text-[2.25rem]">
+					<h2 className="mt-1.5 text-[1.85rem] font-extrabold tracking-tight text-[#1E1E1E] sm:text-[2.25rem]">
 						{title}
 					</h2>
 					<p className="mx-auto mt-2.5 max-w-[22rem] text-[0.92rem] leading-7 text-[#5C6F6A] sm:text-[0.95rem]">
@@ -704,7 +704,7 @@ function StageRail({
 			<ul className="relative flex flex-col gap-5 pl-3">
 				<span
 					aria-hidden
-					className="absolute bottom-1.5 left-[0.2rem] top-1.5 w-px bg-[#0F4C45]/12"
+					className="absolute bottom-1.5 left-[0.2rem] top-1.5 w-px bg-[#1E1E1E]/12"
 				/>
 				{stages.map((stage) => {
 					const isActive = activeId === stage.id;
@@ -728,21 +728,21 @@ function StageRail({
 									aria-hidden
 									className={`relative z-[1] block rounded-full transition-all duration-500 journey-ease ${
 										isActive
-											? "h-2 w-2 bg-[#0F4C45] shadow-[0_0_0_4px_rgba(15,76,69,0.12)]"
-											: "h-1.5 w-1.5 bg-[#0F4C45]/35 group-hover:bg-[#0F4C45]/55"
+											? "h-2 w-2 bg-[#1E1E1E] shadow-[0_0_0_4px_rgba(30,30,30,0.12)]"
+											: "h-1.5 w-1.5 bg-[#1E1E1E]/35 group-hover:bg-[#1E1E1E]/55"
 									}`}
 								/>
 								<span className="flex flex-col">
 									<span
 										className={`font-mono text-[0.52rem] tracking-[0.2em] transition-colors duration-500 ${
-											isActive ? "text-[#0F4C45]/55" : "text-[#0F4C45]/35"
+											isActive ? "text-[#1E1E1E]/55" : "text-[#1E1E1E]/35"
 										}`}
 									>
 										{stage.phase}
 									</span>
 									<span
 										className={`text-[0.78rem] font-semibold tracking-tight transition-colors duration-500 ${
-											isActive ? "text-[#0F4C45]" : "text-[#162b26]/55"
+											isActive ? "text-[#1E1E1E]" : "text-[#1E1E1E]/55"
 										}`}
 									>
 										{title}
@@ -768,10 +768,10 @@ function HelmetBrief({ item }: { item: HelmetBlock }) {
 			<p className="mt-1 font-mono text-[0.62rem] tracking-[0.2em] text-[#8A9692]">
 				{item.num}
 			</p>
-			<h3 className="mt-4 text-[1.6rem] font-extrabold tracking-tight text-[#162b26] sm:text-[1.7rem]">
+			<h3 className="mt-4 text-[1.6rem] font-extrabold tracking-tight text-[#1E1E1E] sm:text-[1.7rem]">
 				{item.title}
 			</h3>
-			<p className="mt-5 max-w-[36rem] text-[1.02rem] font-medium leading-8 text-[#0F4C45]">
+			<p className="mt-5 max-w-[36rem] text-[1.02rem] font-medium leading-8 text-[#1E1E1E]">
 				{item.pull}
 			</p>
 			{item.body.map((paragraph) => (
@@ -864,7 +864,7 @@ function DiyBrief({ item }: { item: DiyWallBlock }) {
 			<p className="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-[#8A9692]">
 				MAKE · DIY
 			</p>
-			<h3 className="mt-4 text-[1.6rem] font-extrabold tracking-tight text-[#162b26] sm:text-[1.7rem]">
+			<h3 className="mt-4 text-[1.6rem] font-extrabold tracking-tight text-[#1E1E1E] sm:text-[1.7rem]">
 				{item.title}
 			</h3>
 			<p className="mt-4 text-[0.95rem] leading-7 text-[#333]">
@@ -887,7 +887,7 @@ function DiyBrief({ item }: { item: DiyWallBlock }) {
 							/>
 						</div>
 						<figcaption className="px-2 py-2">
-							<p className="truncate text-[0.72rem] font-semibold tracking-tight text-[#162b26]">
+							<p className="truncate text-[0.72rem] font-semibold tracking-tight text-[#1E1E1E]">
 								{diy.title}
 							</p>
 							<p className="mt-0.5 truncate font-mono text-[0.58rem] tracking-[0.12em] text-[#8A9692]">
@@ -907,10 +907,10 @@ function DeptsBrief({ items }: { items: UniversityShowcase[] }) {
 			<p className="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-[#8A9692]">
 				Society · Departments
 			</p>
-			<h3 className="mt-4 text-[1.6rem] font-extrabold tracking-tight text-[#162b26] sm:text-[1.7rem]">
+			<h3 className="mt-4 text-[1.6rem] font-extrabold tracking-tight text-[#1E1E1E] sm:text-[1.7rem]">
 				Campus Departments
 			</h3>
-			<p className="mt-4 text-[0.95rem] leading-7 text-[#0F4C45]">
+			<p className="mt-4 text-[0.95rem] leading-7 text-[#1E1E1E]">
 				Two campus posts in one brief — defense education duty, then the drone
 				workstation.
 			</p>
@@ -935,16 +935,16 @@ function DeptsBrief({ items }: { items: UniversityShowcase[] }) {
 						<section
 							key={dept.id}
 							className={
-								index > 0 ? "border-t border-[#0F4C45]/10 pt-8" : undefined
+								index > 0 ? "border-t border-[#1E1E1E]/10 pt-8" : undefined
 							}
 						>
 							<p className="font-mono text-[0.58rem] tracking-[0.2em] text-[#8A9692]">
 								{String(index + 1).padStart(2, "0")} · Dept
 							</p>
-							<h4 className="mt-2 text-[1.25rem] font-extrabold tracking-tight text-[#162b26]">
+							<h4 className="mt-2 text-[1.25rem] font-extrabold tracking-tight text-[#1E1E1E]">
 								{dept.title}
 							</h4>
-							<p className="mt-1 text-[0.88rem] text-[#6A7A76]">
+							<p className="mt-1 text-[0.88rem] text-[#6E6D68]">
 								{dept.subtitle}
 							</p>
 							<div className="relative mt-4 aspect-[16/10] overflow-hidden bg-[#F5F5F3]">
@@ -1263,14 +1263,14 @@ function BriefOverlay({
 				}`}
 				onClick={(event) => event.stopPropagation()}
 			>
-				<div className="flex shrink-0 items-center justify-between border-b border-[#0F4C45]/10 px-6 py-4 sm:px-8">
-					<p className="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-[#0F4C45]/55">
+				<div className="flex shrink-0 items-center justify-between border-b border-[#1E1E1E]/10 px-6 py-4 sm:px-8">
+					<p className="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-[#1E1E1E]/55">
 						{t("journey.brief")}
 					</p>
 					<button
 						type="button"
 						onClick={onClose}
-						className="rounded-full px-3.5 py-1.5 text-[0.8rem] font-semibold text-[#0F4C45] transition-colors duration-300 hover:bg-[#0F4C45]/10"
+						className="rounded-full px-3.5 py-1.5 text-[0.8rem] font-semibold text-[#1E1E1E] transition-colors duration-300 hover:bg-[#1E1E1E]/10"
 					>
 						{t("journey.close")}
 					</button>
@@ -1344,10 +1344,10 @@ export function JourneyHub() {
 	return (
 		<div className="relative">
 			<div className="mb-8 text-center sm:mb-10">
-				<p className="text-[0.68rem] font-semibold uppercase tracking-[0.26em] text-[#0F4C45] sm:text-[0.74rem]">
+				<p className="text-[0.68rem] font-semibold uppercase tracking-[0.26em] text-[#1E1E1E] sm:text-[0.74rem]">
 					{t("journey.kicker")}
 				</p>
-				<h2 className="mt-3 text-[1.55rem] font-extrabold tracking-tight text-[#162b26] sm:text-[1.85rem]">
+				<h2 className="mt-3 text-[1.55rem] font-extrabold tracking-tight text-[#1E1E1E] sm:text-[1.85rem]">
 					{t("journey.title")}
 				</h2>
 			</div>
@@ -1366,15 +1366,15 @@ export function JourneyHub() {
 			>
 				<span
 					aria-hidden
-					className="pointer-events-none absolute left-1/2 top-24 h-[42rem] w-[min(100%,28rem)] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(15,76,69,0.06),transparent_70%)]"
+					className="pointer-events-none absolute left-1/2 top-24 h-[42rem] w-[min(100%,28rem)] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(30,30,30,0.06),transparent_70%)]"
 				/>
 				<span
 					aria-hidden
-					className="absolute bottom-6 left-1/2 top-10 w-px -translate-x-1/2 bg-[#0F4C45]/10"
+					className="absolute bottom-6 left-1/2 top-10 w-px -translate-x-1/2 bg-[#1E1E1E]/10"
 				/>
 				<span
 					aria-hidden
-					className="absolute left-1/2 top-10 w-px origin-top -translate-x-1/2 bg-gradient-to-b from-[#0F4C45] via-[#0F4C45]/80 to-[#0F4C45]/35 transition-[height] duration-150 ease-out"
+					className="absolute left-1/2 top-10 w-px origin-top -translate-x-1/2 bg-gradient-to-b from-[#1E1E1E] via-[#1E1E1E]/80 to-[#1E1E1E]/35 transition-[height] duration-150 ease-out"
 					style={{ height: `calc((100% - 4rem) * ${progress})` }}
 				/>
 
@@ -1390,13 +1390,13 @@ export function JourneyHub() {
 									className="relative z-[1] flex flex-col items-center pt-10 text-center sm:pt-12"
 								>
 									<span className="flex h-4 w-4 shrink-0 items-center justify-center">
-										<span className="h-2.5 w-2.5 rounded-full bg-[#0F4C45]" />
+										<span className="h-2.5 w-2.5 rounded-full bg-[#1E1E1E]" />
 									</span>
 									<div className="mt-3">
-										<p className="text-[1rem] font-medium leading-7 text-[#0F4C45] sm:text-[1.05rem]">
+										<p className="text-[1rem] font-medium leading-7 text-[#1E1E1E] sm:text-[1.05rem]">
 											{t("journey.end")}
 										</p>
-										<p className="mt-1.5 text-[0.8rem] tracking-[0.04em] text-[#6A7A76]">
+										<p className="mt-1.5 text-[0.8rem] tracking-[0.04em] text-[#6E6D68]">
 											{t("journey.end.sub")}
 										</p>
 									</div>

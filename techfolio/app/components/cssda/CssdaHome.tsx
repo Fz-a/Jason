@@ -11,7 +11,6 @@ import { GatePrompt } from "../GatePrompt";
 import { TerminalSection } from "../terminal/TerminalSection";
 import {
 	buildCssdaCatalog,
-	getDiyCollageItems,
 	matchesProjectQuery,
 	type CssdaProjectItem,
 } from "./catalog";
@@ -24,7 +23,7 @@ import { CssdaProjectGrid } from "./CssdaProjectGrid";
 const BRIEF_SEED = briefsStore as BriefStore;
 
 export function CssdaHome() {
-	const { t } = useLocale();
+	const { locale, t } = useLocale();
 	const router = useRouter();
 	const [briefs, setBriefs] = useState<BriefStore>(() => BRIEF_SEED);
 	const [searchQuery, setSearchQuery] = useState("");
@@ -74,8 +73,10 @@ export function CssdaHome() {
 		};
 	}, [anyModalOpen, diyFocus, selectedProject, terminalOpen]);
 
-	const catalog = useMemo(() => buildCssdaCatalog(t, briefs), [t, briefs]);
-	const diyTiles = useMemo(() => getDiyCollageItems(), []);
+	const catalog = useMemo(
+		() => buildCssdaCatalog(t, briefs, locale),
+		[t, briefs, locale],
+	);
 
 	const searchMatchCount = useMemo(
 		() => catalog.filter((item) => matchesProjectQuery(item, searchQuery)).length,
@@ -94,8 +95,14 @@ export function CssdaHome() {
 
 			<main>
 				<CssdaHero
-					totalProjects={catalog.length}
-					onOpenTerminal={() => setTerminalOpen(true)}
+					onFilterCapability={(query) => {
+						setSearchQuery(query);
+						window.requestAnimationFrame(() => {
+							document
+								.getElementById("projects")
+								?.scrollIntoView({ behavior: "smooth", block: "start" });
+						});
+					}}
 				/>
 
 				<CssdaProjectGrid
@@ -109,9 +116,7 @@ export function CssdaHome() {
 				/>
 
 				<CssdaEditorialBanner
-					diyTiles={diyTiles}
 					onOpenTerminal={() => setTerminalOpen(true)}
-					onInspectDiy={setDiyFocus}
 				/>
 			</main>
 
@@ -119,7 +124,7 @@ export function CssdaHome() {
 
 			{/* Single shared DIY Lightbox Modal */}
 			{diyFocus ? (
-				<div className="fixed inset-0 z-[60] flex items-end justify-center bg-[#1E1E1E]/65 p-0 backdrop-blur-[2px] sm:items-center sm:p-6">
+				<div className="cssda-modal-backdrop fixed inset-0 z-[60] flex items-end justify-center bg-[#1E1E1E]/60 p-0 backdrop-blur-[4px] sm:items-center sm:p-6">
 					<button
 						type="button"
 						aria-label={t("journey.close")}
@@ -129,18 +134,19 @@ export function CssdaHome() {
 					<div
 						role="dialog"
 						aria-modal="true"
-						className="relative z-10 w-full max-w-[30rem] overflow-hidden bg-[#F4F3EF] shadow-2xl"
+						className="cssda-modal-sheet relative z-10 w-full max-w-[30rem] overflow-hidden border border-[#1E1E1E]/12 bg-[#F4F3EF] shadow-[0_28px_80px_rgba(30,30,30,0.28)]"
 					>
 						<div className="flex items-center justify-between border-b border-[#1E1E1E]/10 px-5 py-3.5">
 							<p className="text-[0.65rem] font-bold uppercase tracking-[0.22em] text-[#6E6D68]">
-								WORKBENCH · {diyFocus.year}
+								{t("cssda.grid.workbench")} · {diyFocus.year}
 							</p>
 							<button
 								type="button"
 								onClick={() => setDiyFocus(null)}
-								className="cursor-pointer text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-[#1E1E1E]"
+								aria-label={t("journey.close")}
+								className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-[#1E1E1E] text-[0.76rem] font-bold text-[#F4F3EF] transition hover:opacity-80"
 							>
-								CLOSE ×
+								×
 							</button>
 						</div>
 						<div className="relative aspect-square bg-[#E1DDD3]">
@@ -168,7 +174,7 @@ export function CssdaHome() {
 
 			{/* Self-contained Interactive Terminal Modal */}
 			{terminalOpen ? (
-				<div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E1E1E]/65 p-3 backdrop-blur-[2px] sm:p-6">
+				<div className="cssda-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-[#1E1E1E]/60 p-3 backdrop-blur-[4px] sm:p-6">
 					<button
 						type="button"
 						aria-label="Close terminal"
@@ -179,7 +185,7 @@ export function CssdaHome() {
 						role="dialog"
 						aria-modal="true"
 						aria-label="Interactive Portfolio Terminal"
-						className="relative z-10 flex h-[min(86vh,680px)] w-full max-w-[1040px] flex-col overflow-hidden bg-[#F4F3EF] shadow-2xl"
+						className="cssda-modal-sheet relative z-10 flex h-[min(86vh,680px)] w-full max-w-[1040px] flex-col overflow-hidden border border-[#1E1E1E]/12 bg-[#F4F3EF] shadow-[0_28px_80px_rgba(30,30,30,0.28)]"
 					>
 						<div className="flex shrink-0 items-center justify-between border-b border-[#1E1E1E]/10 bg-[#F4F3EF] px-5 py-3">
 							<span className="font-mono text-[0.72rem] font-semibold tracking-[0.08em] text-[#1E1E1E]">
@@ -188,9 +194,10 @@ export function CssdaHome() {
 							<button
 								type="button"
 								onClick={() => setTerminalOpen(false)}
-								className="cursor-pointer text-[0.68rem] font-extrabold uppercase tracking-[0.22em] text-[#1E1E1E] transition-opacity hover:opacity-60"
+								aria-label={t("journey.close")}
+								className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-[#1E1E1E] text-[0.76rem] font-bold text-[#F4F3EF] transition hover:opacity-80"
 							>
-								CLOSE ×
+								×
 							</button>
 						</div>
 						<div className="min-h-0 flex-1 overflow-hidden [&_.story-slide]:h-full [&_.story-slide]:max-h-full">

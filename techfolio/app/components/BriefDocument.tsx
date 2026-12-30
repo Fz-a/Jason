@@ -9,12 +9,12 @@ import { ZoomableFrame } from "./ImageLightbox";
 function Figure({ image }: { image: BriefImage }) {
 	const contain = image.fit === "contain";
 	return (
-		<figure className="group overflow-hidden rounded-2xl bg-[#F4F5F2] ring-1 ring-[#162b26]/5 shadow-[0_1px_2px_rgba(22,43,38,0.04)] transition-shadow duration-500 hover:shadow-[0_18px_40px_-18px_rgba(22,43,38,0.35)]">
+		<figure className="group overflow-hidden border border-[#1E1E1E]/10 bg-[#E1DDD3]/55 shadow-[0_2px_10px_rgba(30,30,30,0.04)] transition-shadow duration-500 hover:shadow-[0_18px_40px_-18px_rgba(30,30,30,0.28)]">
 			<ZoomableFrame
 				image={{ src: image.src, alt: image.alt || "", caption: image.caption }}
 				className="block w-full"
 			>
-				<div className="relative aspect-[4/3] overflow-hidden">
+				<div className="relative aspect-[4/3] overflow-hidden bg-[#E1DDD3]/40">
 					<Image
 						src={image.src}
 						alt={image.alt || ""}
@@ -30,8 +30,8 @@ function Figure({ image }: { image: BriefImage }) {
 				</div>
 			</ZoomableFrame>
 			{image.caption ? (
-				<figcaption className="flex items-baseline gap-2.5 px-4 py-3 text-[0.74rem] text-[#7E8B87]">
-					<span className="h-px w-4 shrink-0 translate-y-[-0.25em] bg-[#0F4C45]/30" />
+				<figcaption className="flex items-baseline gap-2.5 bg-[#F4F3EF] px-4 py-3 text-[0.74rem] text-[#6E6D68]">
+					<span className="h-[2px] w-3.5 shrink-0 translate-y-[-0.2em] bg-[#D5C7EA]" />
 					<span>{image.caption}</span>
 				</figcaption>
 			) : null}
@@ -51,8 +51,11 @@ function Blocks({ blocks }: { blocks: BriefBlock[] }) {
 		const block = blocks[i];
 
 		// pull immediately followed by a single image → full-width hero
-		// (image on top, pull quote overlaid at the base)
-		if (block.type === "pull" && i + 1 < blocks.length && isImage(blocks[i + 1])) {
+		if (
+			block.type === "pull" &&
+			i + 1 < blocks.length &&
+			isImage(blocks[i + 1])
+		) {
 			const pull = block;
 			const img = blocks[i + 1] as Extract<BriefBlock, { type: "image" }>;
 			out.push(<Hero key={block.id} pull={pull.text} image={img.image} />);
@@ -61,20 +64,32 @@ function Blocks({ blocks }: { blocks: BriefBlock[] }) {
 		}
 
 		// text/list + image → side-by-side split, alternating sides
-		if (isTextLike(block) && i + 1 < blocks.length && isImage(blocks[i + 1])) {
+		if (
+			isTextLike(block) &&
+			i + 1 < blocks.length &&
+			isImage(blocks[i + 1])
+		) {
 			const text = block;
 			const img = blocks[i + 1] as Extract<BriefBlock, { type: "image" }>;
-			out.push(<Split key={block.id} text={text} image={img.image} flip={flip} />);
+			out.push(
+				<Split key={block.id} text={text} image={img.image} flip={flip} />,
+			);
 			flip = !flip;
 			i += 2;
 			continue;
 		}
 
 		// image + text/list → side-by-side split, alternating sides
-		if (isImage(block) && i + 1 < blocks.length && isTextLike(blocks[i + 1])) {
+		if (
+			isImage(block) &&
+			i + 1 < blocks.length &&
+			isTextLike(blocks[i + 1])
+		) {
 			const img = block as Extract<BriefBlock, { type: "image" }>;
 			const text = blocks[i + 1];
-			out.push(<Split key={block.id} text={text} image={img.image} flip={!flip} />);
+			out.push(
+				<Split key={block.id} text={text} image={img.image} flip={!flip} />,
+			);
 			flip = !flip;
 			i += 2;
 			continue;
@@ -102,15 +117,15 @@ function Blocks({ blocks }: { blocks: BriefBlock[] }) {
 	return <>{out}</>;
 }
 
-// Full-width hero: image with the pull quote overlaid on a soft gradient base.
+// Full-width hero: image with the pull quote overlaid on a soft charcoal gradient base.
 function Hero({ pull, image }: { pull: string; image: BriefImage }) {
 	return (
-		<figure className="mt-8 overflow-hidden rounded-2xl ring-1 ring-[#162b26]/5 shadow-[0_1px_2px_rgba(22,43,38,0.04)]">
+		<figure className="mt-8 overflow-hidden border border-[#1E1E1E]/10 shadow-[0_4px_16px_rgba(30,30,30,0.06)]">
 			<ZoomableFrame
 				image={{ src: image.src, alt: image.alt || "", caption: image.caption }}
 				className="block w-full"
 			>
-				<div className="relative aspect-[16/10] overflow-hidden">
+				<div className="relative aspect-[16/10] overflow-hidden bg-[#E1DDD3]">
 					<Image
 						src={image.src}
 						alt={image.alt || ""}
@@ -119,8 +134,8 @@ function Hero({ pull, image }: { pull: string; image: BriefImage }) {
 						className="object-cover"
 						style={imageFocusStyle(image)}
 					/>
-					<div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F2A24]/85 via-[#0F2A24]/40 to-transparent p-5 pt-16 sm:p-7 sm:pt-20">
-						<p className="max-w-xl text-[1.05rem] font-medium leading-snug text-white/95 sm:text-[1.2rem]">
+					<div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1E1E1E]/86 via-[#1E1E1E]/42 to-transparent p-5 pt-16 sm:p-7 sm:pt-20">
+						<p className="max-w-xl text-[1.05rem] font-medium leading-snug text-[#F4F3EF] sm:text-[1.18rem]">
 							{pull}
 						</p>
 					</div>
@@ -134,16 +149,14 @@ function Hero({ pull, image }: { pull: string; image: BriefImage }) {
 function Statement({ text }: { text: string }) {
 	return (
 		<div className="mt-9 px-2 py-3 text-center">
-			<p className="mx-auto max-w-lg text-[1.35rem] font-semibold leading-[1.5] tracking-tight text-[#0F4C45] sm:text-[1.5rem]">
+			<p className="mx-auto max-w-lg text-[1.3rem] font-bold leading-[1.5] tracking-[-0.02em] text-[#1E1E1E] sm:text-[1.45rem]">
 				{text}
 			</p>
-			<span className="mx-auto mt-4 block h-px w-10 bg-[#0F4C45]/30" />
+			<span className="mx-auto mt-4 block h-[3px] w-10 bg-[#D5C7EA]" />
 		</div>
 	);
 }
 
-// Full-width single image (feature), slightly asymmetric with a max width so
-// it doesn't feel identical to every other full image.
 function Feature({ image }: { image: BriefImage }) {
 	return (
 		<div className="mt-8">
@@ -163,16 +176,12 @@ function Split({
 }) {
 	return (
 		<div className="mt-8 grid items-center gap-5 sm:grid-cols-12">
-			<div
-				className={flip ? "sm:order-2 sm:col-span-5" : "sm:col-span-5"}
-			>
+			<div className={flip ? "sm:order-2 sm:col-span-5" : "sm:col-span-5"}>
 				<div className="[&>*:first-child]:mt-0">
 					<Block block={text} />
 				</div>
 			</div>
-			<div
-				className={flip ? "sm:order-1 sm:col-span-7" : "sm:col-span-7"}
-			>
+			<div className={flip ? "sm:order-1 sm:col-span-7" : "sm:col-span-7"}>
 				<Figure image={image} />
 			</div>
 		</div>
@@ -184,35 +193,37 @@ function Block({ block }: { block: BriefBlock }) {
 		case "kicker":
 			return (
 				<div className="mt-10 flex items-center gap-3">
-					<span className="h-px w-8 bg-[#0F4C45]/25" />
-					<p className="text-[0.66rem] font-semibold uppercase tracking-[0.28em] text-[#8A9692]">
+					<span className="h-[2px] w-6 bg-[#D5C7EA]" />
+					<p className="text-[0.64rem] font-bold uppercase tracking-[0.26em] text-[#6E6D68]">
 						{block.text}
 					</p>
 				</div>
 			);
 		case "heading":
 			return (
-				<h3 className="mt-5 text-[1.75rem] font-extrabold leading-tight tracking-[-0.02em] text-[#162b26] sm:text-[1.9rem]">
+				<h3 className="mt-5 text-[1.65rem] font-extrabold leading-tight tracking-[-0.02em] text-[#1E1E1E] sm:text-[1.85rem]">
 					{block.text}
 				</h3>
 			);
 		case "subheading":
 			return (
-				<p className="mt-2 text-[0.98rem] leading-relaxed text-[#6A7A76]">
+				<p className="mt-2 text-[0.96rem] leading-relaxed text-[#6E6D68]">
 					{block.text}
 				</p>
 			);
 		case "pull":
 			return (
-				<blockquote className="mt-6 border-l-2 border-[#0F4C45] pl-5">
-					<p className="text-[1.18rem] font-medium leading-[1.7] text-[#0F4C45] sm:text-[1.28rem]">
+				<blockquote className="mt-6 border-l-2 border-[#1E1E1E] bg-[#E1DDD3]/45 py-3 pl-5 pr-4">
+					<p className="text-[1.12rem] font-medium leading-[1.7] text-[#1E1E1E] sm:text-[1.22rem]">
 						{block.text}
 					</p>
 				</blockquote>
 			);
 		case "text":
 			return (
-				<p className="mt-4 text-[1rem] leading-[1.85] text-[#3A4542]">{block.text}</p>
+				<p className="mt-4 text-[0.96rem] leading-[1.85] text-[#3A3936]">
+					{block.text}
+				</p>
 			);
 		case "list":
 			return (
@@ -220,9 +231,9 @@ function Block({ block }: { block: BriefBlock }) {
 					{block.items.map((item) => (
 						<li
 							key={item}
-							className="flex gap-3 text-[1rem] leading-[1.75] text-[#3A4542]"
+							className="flex gap-3 text-[0.96rem] leading-[1.75] text-[#3A3936]"
 						>
-							<span className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-[#0F4C45]" />
+							<span className="mt-[0.65em] h-1.5 w-1.5 shrink-0 bg-[#1E1E1E]" />
 							<span>{item}</span>
 						</li>
 					))}
@@ -264,7 +275,7 @@ function TabsBlock({
 			<div
 				role="tablist"
 				aria-label="Sections"
-				className="flex flex-wrap gap-1 border-b border-[#0F4C45]/10"
+				className="flex flex-wrap gap-1 border-b border-[#1E1E1E]/12"
 			>
 				{block.tabs.map((tab) => {
 					const selected = tab.id === active.id;
@@ -275,13 +286,13 @@ function TabsBlock({
 							role="tab"
 							aria-selected={selected}
 							onClick={() => setTabId(tab.id)}
-							className={`relative -mb-px px-3.5 py-2.5 text-left transition-colors duration-500 ${
+							className={`relative -mb-px cursor-pointer px-3.5 py-2.5 text-left transition-colors duration-300 ${
 								selected
-									? "text-[#0F4C45]"
-									: "text-[#6A7A76] hover:text-[#0F4C45]/80"
+									? "text-[#1E1E1E]"
+									: "text-[#6E6D68] hover:text-[#1E1E1E]"
 							}`}
 						>
-							<span className="block text-[0.86rem] font-semibold tracking-tight">
+							<span className="block text-[0.84rem] font-bold tracking-tight">
 								{tab.label}
 							</span>
 							{tab.labelEn ? (
@@ -291,7 +302,7 @@ function TabsBlock({
 							) : null}
 							<span
 								aria-hidden
-								className={`absolute inset-x-2 bottom-0 h-px origin-left bg-[#0F4C45] transition-transform duration-500 ${
+								className={`absolute inset-x-2 bottom-0 h-[2px] origin-left bg-[#1E1E1E] transition-transform duration-300 ${
 									selected ? "scale-x-100" : "scale-x-0"
 								}`}
 							/>
@@ -299,7 +310,10 @@ function TabsBlock({
 					);
 				})}
 			</div>
-			<div key={active.id} className="journey-part-enter mt-8 [&>*:first-child]:mt-0">
+			<div
+				key={active.id}
+				className="cssda-fade-glide mt-8 [&>*:first-child]:mt-0"
+			>
 				<Blocks blocks={active.blocks} />
 			</div>
 		</div>
@@ -311,19 +325,19 @@ export function BriefDocument({ doc }: { doc: BriefDoc }) {
 	const hasHeading = doc.blocks.some((block) => block.type === "heading");
 
 	return (
-		<article className="bg-white/90 px-7 py-10 text-[#111] [&>*:first-child]:mt-0 sm:px-11 sm:py-12">
+		<article className="bg-[#F4F3EF] px-7 py-10 text-[#1E1E1E] [&>*:first-child]:mt-0 sm:px-11 sm:py-12">
 			{doc.section && !hasKicker ? (
-				<p className="text-[0.66rem] font-semibold uppercase tracking-[0.28em] text-[#8A9692]">
+				<p className="text-[0.64rem] font-bold uppercase tracking-[0.26em] text-[#6E6D68]">
 					{doc.section}
 				</p>
 			) : null}
 			{!hasHeading ? (
 				<>
-					<h3 className="mt-4 text-[1.75rem] font-extrabold leading-tight tracking-[-0.02em] text-[#162b26] sm:text-[1.9rem]">
+					<h3 className="mt-4 text-[1.65rem] font-extrabold leading-tight tracking-[-0.02em] text-[#1E1E1E] sm:text-[1.85rem]">
 						{doc.title}
 					</h3>
 					{doc.subtitle ? (
-						<p className="mt-2 text-[0.98rem] leading-relaxed text-[#6A7A76]">
+						<p className="mt-2 text-[0.96rem] leading-relaxed text-[#6E6D68]">
 							{doc.subtitle}
 						</p>
 					) : null}

@@ -2,75 +2,59 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { useLocale } from "../../lib/i18n";
-import { CONTACT_EMAIL, SOCIAL_LINKS } from "../ContactSection";
+import { HeroDraftingChromeSvg } from "./CssdaSvgs";
 
 const STUDIO_TAP_COUNT = 5;
 const STUDIO_TAP_WINDOW_MS = 1400;
 
-const CAPABILITIES = [
-	{ num: "01", label: "HARDWARE", detail: "PCB · Altium · SMT" },
-	{ num: "02", label: "EMBEDDED", detail: "STM32 · ESP32 · RTOS" },
-	{ num: "03", label: "ROBOTICS & AI", detail: "ROS · Jetson · UAV" },
+const CAPABILITY_ART = [
+	{
+		src: "/art/cap-hardware.webp",
+		labelKey: "cssda.cap.hardware",
+		sub: "PCB · SMT",
+	},
+	{
+		src: "/art/cap-embedded.webp",
+		labelKey: "cssda.cap.embedded",
+		sub: "STM32 · RTOS",
+	},
+	{
+		src: "/art/cap-robotics.webp",
+		labelKey: "cssda.cap.robotics",
+		sub: "AGV · UAV",
+	},
+	{
+		src: "/art/cap-ai.webp",
+		labelKey: "cssda.cap.ai",
+		sub: "JETSON · CV",
+	},
 ] as const;
 
-function PortfolioSeal() {
+function JasonLogoMark() {
 	return (
-		<div className="relative flex h-[92px] w-[92px] items-center justify-center sm:h-[104px] sm:w-[104px]">
-			<svg
-				viewBox="0 0 120 120"
-				className="cssda-seal-spin h-full w-full text-[#1E1E1E]"
-				aria-hidden="true"
-			>
-				<defs>
-					<path
-						id="cssda-seal-circle"
-						d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"
-					/>
-				</defs>
-				<circle
-					cx="60"
-					cy="60"
-					r="56"
-					fill="none"
-					stroke="currentColor"
-					strokeWidth="1.2"
-					strokeOpacity="0.85"
-				/>
-				<text
-					fill="currentColor"
-					fontSize="7.8"
-					fontWeight="700"
-					letterSpacing="2.6"
-				>
-					<textPath href="#cssda-seal-circle" startOffset="0%">
-						ELECTRONIC ENGINEER · PORTFOLIO · 2026 ·
-					</textPath>
-				</text>
-			</svg>
-			<div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-				<span className="h-[1px] w-7 bg-[#1E1E1E]/35" />
-				<span className="my-1.5 text-[0.64rem] font-extrabold tracking-[0.22em] text-[#1E1E1E]">
-					JASON
-				</span>
-				<span className="h-[1px] w-7 bg-[#1E1E1E]/35" />
-			</div>
+		<div className="relative h-[88px] w-[88px] shrink-0 sm:h-[96px] sm:w-[96px]">
+			<Image
+				src="/art/jason-logo.webp"
+				alt="Jason Chen studio logo"
+				fill
+				priority
+				sizes="96px"
+				className="object-contain object-left"
+			/>
 		</div>
 	);
 }
 
 export function CssdaHero({
-	totalProjects,
-	onOpenTerminal,
+	onFilterCapability,
 }: {
-	totalProjects: number;
-	onOpenTerminal: () => void;
+	onFilterCapability?: (query: string) => void;
 }) {
-	const { t } = useLocale();
 	const router = useRouter();
+	const { locale, t } = useLocale();
 	const tapRef = useRef({ count: 0, lastAt: 0 });
-	const [copiedEmail, setCopiedEmail] = useState(false);
 
 	const onStudioTap = () => {
 		const now = Date.now();
@@ -85,149 +69,151 @@ export function CssdaHero({
 		}
 	};
 
-	const scrollToFeatured = () => {
-		document
-			.getElementById("featured")
-			?.scrollIntoView({ behavior: "smooth", block: "start" });
-	};
-
 	return (
 		<section
 			id="top"
-			className="relative mx-auto w-full max-w-[1260px] px-5 pb-20 pt-8 sm:px-8 sm:pt-12 lg:px-10 lg:pb-28 lg:pt-14"
+			className="relative mx-auto w-full max-w-[1260px] px-5 pb-20 pt-8 sm:px-8 sm:pt-12 lg:px-10 lg:pb-24 lg:pt-14"
 		>
-			{/* Top tracked uppercase kicker (5-tap secret entry to /studio/) */}
-			<div className="lg:pl-[5%]">
+			{/* Top tracked uppercase kicker (locked 20px height across EN <-> ZH) */}
+			<div className="flex h-[20px] items-center lg:pl-[5%]">
 				<button
 					type="button"
 					onClick={onStudioTap}
-					className="cursor-default text-left text-[0.68rem] font-extrabold uppercase tracking-[0.28em] text-[#1E1E1E]"
+					className={`cursor-default whitespace-nowrap text-left text-[0.68rem] font-extrabold uppercase text-[#1E1E1E] ${
+						locale === "zh" ? "tracking-[0.18em]" : "tracking-[0.26em]"
+					}`}
 				>
-					PORTFOLIO · 2026 · {t("hero.role").toUpperCase()}
+					{t("cssda.hero.kicker")}
 				</button>
 			</div>
 
-			{/* Asymmetric CSSDA overlapping hero composition — Pure Visual Portrait Left, Single Identity Column Right */}
+			{/* Unified Asymmetric CSSDA Overlapping Grid — Every Column & Zone Height-Locked */}
 			<div className="relative mt-5 lg:pl-[5%]">
-				<div className="pointer-events-none relative z-20 grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1.62fr)_minmax(240px,0.75fr)] lg:gap-12">
-					{/* Left: Pure, uncluttered editorial cartoon portrait canvas (zero repeated bio text) */}
-					<div className="pointer-events-auto group relative aspect-[16/10] w-full overflow-hidden border border-[#1E1E1E]/8 bg-[#FAF9F6] shadow-[0_22px_54px_rgba(30,30,30,0.12)]">
+				{/* Background warm greige (#E1DDD3) panel anchored cleanly to y=265px */}
+				<div
+					aria-hidden="true"
+					className="pointer-events-none hidden bg-[#E1DDD3] lg:absolute lg:bottom-0 lg:left-[24%] lg:right-0 lg:top-[265px] lg:block"
+				/>
+
+				{/* Top 2-column composition */}
+				<div className="relative z-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1.62fr)_minmax(260px,0.75fr)] lg:gap-12">
+					{/* Left: Editorial Studio Scene + Embedded SVG Drafting Chrome */}
+					<div className="group relative aspect-[16/10] w-full overflow-hidden border border-[#1E1E1E]/10 bg-[#F4F3EF] shadow-[0_22px_54px_rgba(30,30,30,0.13)]">
 						<Image
-							src="/avatar.webp"
-							alt="Jason Chen cartoon portrait"
+							src="/art/hero-studio.webp"
+							alt="Jason Chen at his electronics and robotics engineering studio workbench"
 							fill
 							priority
 							sizes="(max-width: 1024px) 100vw, 760px"
-							className="object-contain object-top origin-top scale-[1.18] brightness-[1.03] contrast-[1.03] mix-blend-multiply transition duration-700 group-hover:scale-[1.21]"
+							className="object-cover object-center transition duration-700 group-hover:scale-[1.03]"
 						/>
+						<HeroDraftingChromeSvg />
 					</div>
 
-					{/* Right Top Column: Circular Seal + Single Clean Identity Block */}
-					<div className="pointer-events-auto flex flex-row items-center justify-between gap-6 lg:flex-col lg:items-start lg:pt-1">
-						<PortfolioSeal />
+					{/* Right Column: Fixed-Height Upper Identity (250px) + Fixed-Height Lower Intro (190px) */}
+					<div className="flex flex-col lg:h-full lg:pr-8">
+						{/* Upper zone (locked to 250px on desktop so greige horizon at y=265px never moves) */}
+						<div className="flex flex-row items-center justify-between gap-6 lg:h-[250px] lg:flex-col lg:items-start lg:justify-start lg:pt-1">
+							<JasonLogoMark />
 
-						<div className="lg:mt-3">
-							<h1 className="text-[1.4rem] font-extrabold leading-tight tracking-[-0.02em] text-[#1E1E1E] sm:text-[1.6rem]">
-								Jason Chen
-							</h1>
-							<p className="mt-1 text-[0.86rem] font-semibold text-[#1E1E1E]/80">
-								{t("hero.role")}
-							</p>
-							<p className="mt-0.5 text-[0.72rem] text-[#6E6D68]">—</p>
-							<p className="mt-0.5 text-[0.66rem] font-bold uppercase tracking-[0.2em] text-[#6E6D68]">
-								GUANGDONG, CHINA
-							</p>
-
-							<div className="mt-4 flex flex-wrap items-center gap-4">
-								<button
-									type="button"
-									onClick={scrollToFeatured}
-									className="cursor-pointer text-[0.65rem] font-extrabold uppercase tracking-[0.22em] text-[#1E1E1E] underline decoration-[#1E1E1E]/35 underline-offset-4 transition hover:decoration-[#1E1E1E]"
+							<div className="lg:mt-5">
+								<h1 className="h-[32px] whitespace-nowrap text-[1.45rem] font-extrabold leading-[32px] tracking-[-0.02em] text-[#1E1E1E] sm:text-[1.6rem]">
+									Jason Chen
+								</h1>
+								<p className="mt-1 h-[22px] whitespace-nowrap text-[0.84rem] font-semibold leading-[22px] text-[#1E1E1E]/75">
+									{t("cssda.hero.role")}
+								</p>
+								<p
+									className={`mt-1.5 h-[18px] whitespace-nowrap text-[0.64rem] font-bold uppercase leading-[18px] text-[#6E6D68] ${
+										locale === "zh" ? "tracking-[0.16em]" : "tracking-[0.22em]"
+									}`}
 								>
-									Explore Works ↓
-								</button>
-								<button
-									type="button"
-									onClick={onOpenTerminal}
-									className="cursor-pointer text-[0.65rem] font-bold uppercase tracking-[0.22em] text-[#6E6D68] transition hover:text-[#1E1E1E]"
-								>
-									CLI Tour →
-								</button>
+									{t("cssda.hero.location")}
+								</p>
 							</div>
+						</div>
+
+						{/* Lower zone (locked vertical box so EN & ZH produce zero shift on capabilities below) */}
+						<div className="mt-6 bg-[#E1DDD3] px-6 py-6 lg:mt-0 lg:flex lg:h-[192px] lg:flex-col lg:justify-start lg:bg-transparent lg:px-0 lg:pb-2 lg:pt-7">
+							<p className="min-h-[68px] max-w-[17.5rem] text-[0.84rem] leading-[1.72] text-[#2D2C29]">
+								{t("cssda.hero.bio")}
+							</p>
+
+							{/* Restrained inline SVG coordinate rule */}
+							<svg
+								aria-hidden="true"
+								viewBox="0 0 220 14"
+								fill="none"
+								className="mt-4 h-[14px] w-full max-w-[200px] shrink-0"
+							>
+								<line
+									x1="0"
+									y1="7"
+									x2="160"
+									y2="7"
+									stroke="#1E1E1E"
+									strokeOpacity="0.2"
+									strokeWidth="1"
+								/>
+								<rect x="166" y="4" width="18" height="6" fill="#D5C7EA" />
+								<circle
+									cx="196"
+									cy="7"
+									r="2.5"
+									fill="#1E1E1E"
+									fillOpacity="0.55"
+								/>
+							</svg>
+
+							<p className="mt-3.5 h-[24px] max-w-[17.5rem] whitespace-nowrap text-[0.78rem] italic leading-[24px] text-[#575651]">
+								{t("cssda.hero.motto")}
+							</p>
 						</div>
 					</div>
 				</div>
 
-				{/* Overlapping Warm Greige (#E1DDD3) Panel: One Concise Bio + Clean Typographic Index Bar */}
-				<div className="relative z-10 mt-6 bg-[#E1DDD3] px-6 py-7 sm:px-10 sm:py-9 lg:ml-[22%] lg:-mt-[10.5rem] lg:pt-7 xl:ml-[24%] xl:-mt-[11rem] xl:pt-8">
-					{/* Right-side concise editorial intro + compact action links */}
-					<div className="lg:ml-auto lg:w-[39%] xl:w-[37%]">
-						<p className="text-[0.83rem] italic leading-[1.7] text-[#3A3936]">
-							{t("hero.blurb")}
-						</p>
-
-						<div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.58rem] font-bold uppercase tracking-[0.2em]">
-							<button
-								type="button"
-								onClick={() => {
-									navigator.clipboard?.writeText(CONTACT_EMAIL);
-									setCopiedEmail(true);
-									window.setTimeout(() => setCopiedEmail(false), 1800);
-								}}
-								className="cursor-pointer border border-[#1E1E1E]/25 bg-[#F4F3EF]/75 px-2.5 py-1 text-[#1E1E1E] transition hover:bg-[#1E1E1E] hover:text-[#F4F3EF]"
-							>
-								{copiedEmail ? "COPIED ✓" : "COPY EMAIL"}
-							</button>
-							{SOCIAL_LINKS.map((link) => (
-								<a
-									key={link.label}
-									href={link.href}
-									target="_blank"
-									rel="noreferrer"
-									className="text-[#5C5B56] transition hover:text-[#1E1E1E]"
+				{/* Bottom 4-column Interactive Capability Illustrations (Click to filter projects!) */}
+				<div className="relative z-10 mt-6 bg-[#E1DDD3] px-6 py-7 sm:px-10 sm:py-8 lg:ml-[24%] lg:mt-0 lg:bg-transparent lg:px-10 lg:pb-9 lg:pt-10">
+					<div className="grid grid-cols-2 items-end gap-6 sm:grid-cols-4">
+						{CAPABILITY_ART.map((item) => {
+							const label = t(item.labelKey);
+							return (
+								<button
+									key={item.labelKey}
+									type="button"
+									onClick={() => onFilterCapability?.(label)}
+									title={
+										locale === "zh"
+											? `点击查看「${label}」相关项目`
+											: `Filter projects by ${label}`
+									}
+									className="group flex cursor-pointer flex-col items-center text-center focus:outline-none"
 								>
-									{link.label} ↗
-								</a>
-							))}
-						</div>
-					</div>
-
-					{/* Bottom 4-column Pure Swiss Typographic Capability Bar (replaces clunky circle icons) */}
-					<div className="mt-8 grid grid-cols-2 gap-y-6 border-t border-[#1E1E1E]/12 pt-7 sm:grid-cols-4 lg:mt-10 lg:border-t-0 lg:pt-4">
-						{CAPABILITIES.map((cap, idx) => (
-							<div
-								key={cap.label}
-								className={`flex flex-col justify-between px-1 sm:px-5 ${
-									idx > 0 ? "sm:border-l sm:border-[#1E1E1E]/12" : "sm:pl-0"
-								}`}
-							>
-								<span className="font-mono text-[0.62rem] font-semibold tracking-[0.18em] text-[#6E6D68]">
-									{cap.num}
-								</span>
-								<div className="mt-2.5">
-									<p className="text-[0.68rem] font-extrabold uppercase tracking-[0.22em] text-[#1E1E1E]">
-										{cap.label}
+									<div className="relative h-[88px] w-[112px] sm:h-[94px] sm:w-[122px]">
+										<Image
+											src={item.src}
+											alt={label}
+											fill
+											priority
+											sizes="130px"
+											className="object-contain object-bottom transition duration-500 group-hover:-translate-y-1.5 group-hover:scale-105"
+										/>
+									</div>
+									<p
+										className={`mt-3 h-[18px] whitespace-nowrap text-[0.62rem] font-extrabold uppercase leading-[18px] text-[#1E1E1E] underline-offset-4 group-hover:underline ${
+											locale === "zh"
+												? "tracking-[0.14em]"
+												: "tracking-[0.22em]"
+										}`}
+									>
+										{label}
 									</p>
-									<p className="mt-1 text-[0.68rem] tracking-[0.04em] text-[#5C5B56]">
-										{cap.detail}
+									<p className="mt-0.5 h-[16px] whitespace-nowrap text-[0.56rem] uppercase leading-[16px] tracking-[0.14em] text-[#6E6D68]">
+										{item.sub}
 									</p>
-								</div>
-							</div>
-						))}
-
-						<div className="flex flex-col justify-between px-1 sm:border-l sm:border-[#1E1E1E]/12 sm:px-5">
-							<span className="font-mono text-[0.62rem] font-semibold tracking-[0.18em] text-[#6E6D68]">
-								INDEX
-							</span>
-							<div className="mt-2">
-								<p className="text-[1.45rem] font-extrabold leading-none tracking-[-0.02em] text-[#1E1E1E]">
-									{totalProjects}+
-								</p>
-								<p className="mt-1.5 text-[0.6rem] font-bold uppercase tracking-[0.2em] text-[#5C5B56]">
-									SHIPPED & LAB BUILDS
-								</p>
-							</div>
-						</div>
+								</button>
+							);
+						})}
 					</div>
 				</div>
 			</div>

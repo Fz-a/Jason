@@ -1,7 +1,9 @@
 "use client";
 
-import { CONTACT_EMAIL, SOCIAL_LINKS } from "../ContactSection";
+import { useState } from "react";
 import { useLocale } from "../../lib/i18n";
+import { CONTACT_EMAIL, SOCIAL_LINKS } from "../ContactSection";
+import { CircuitRuleSvg, ContactEditorialStampSvg } from "./CssdaSvgs";
 
 function SocialSvg({ label }: { label: string }) {
 	switch (label) {
@@ -37,72 +39,112 @@ function SocialSvg({ label }: { label: string }) {
 }
 
 export function CssdaFooter() {
-	const { t } = useLocale();
+	const { locale, t } = useLocale();
+	const [copied, setCopied] = useState(false);
+
+	const handleCopyEmail = async () => {
+		try {
+			await navigator.clipboard.writeText(CONTACT_EMAIL);
+			setCopied(true);
+			window.setTimeout(() => setCopied(false), 2000);
+		} catch {
+			// fallback for restricted clipboard contexts
+			window.location.href = `mailto:${CONTACT_EMAIL}`;
+		}
+	};
 
 	return (
 		<>
-			{/* Editorial Contact Section */}
+			<div className="mx-auto w-full max-w-[1260px] px-5 sm:px-8 lg:px-10">
+				<CircuitRuleSvg />
+			</div>
+
+			{/* Compact Visual-First Contact Section (Height-Locked + One-Click Copy Email) */}
 			<section
 				id="contact"
-				className="mx-auto w-full max-w-[1260px] border-t border-[#1E1E1E]/10 px-5 pb-16 pt-20 sm:px-8 lg:px-10"
+				className="scroll-mt-24 mx-auto w-full max-w-[1260px] px-5 pb-14 pt-16 sm:px-8 lg:px-10"
 			>
-				<div className="grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] md:items-end">
-					<div>
-						<h2 className="cssda-section-heading">
-							<span>GET IN TOUCH</span>
-							<span aria-hidden className="text-[0.95rem] font-normal tracking-normal">
-								→
-							</span>
-						</h2>
-						<p className="mt-6 max-w-[34rem] text-[1.45rem] font-extrabold leading-snug tracking-[-0.02em] text-[#1E1E1E] sm:text-[1.8rem]">
-							{t("contact.title")}
-						</p>
-						<p className="mt-3 max-w-[32rem] text-[0.88rem] italic leading-7 text-[#6E6D68]">
-							{t("contact.body")}
-						</p>
+				<div className="flex flex-col items-start justify-between gap-10 md:flex-row md:items-center">
+					<div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+						<ContactEditorialStampSvg
+							badge={t("cssda.footer.stampBadge")}
+							title={t("cssda.footer.stampTitle")}
+							sub={t("cssda.footer.stampSub")}
+						/>
+						<div>
+							<h2 className="cssda-section-heading">
+								<span>{t("cssda.footer.contact")}</span>
+								<span
+									aria-hidden
+									className="text-[0.95rem] font-normal tracking-normal"
+								>
+									→
+								</span>
+							</h2>
+							<div className="mt-4 flex flex-wrap items-center gap-3">
+								<a
+									href={`mailto:${CONTACT_EMAIL}`}
+									className="whitespace-nowrap text-[1.15rem] font-extrabold tracking-[-0.01em] text-[#1E1E1E] underline decoration-[#1E1E1E]/25 underline-offset-4 transition hover:decoration-[#1E1E1E]"
+								>
+									{CONTACT_EMAIL}
+								</a>
+								<button
+									type="button"
+									onClick={handleCopyEmail}
+									className={`cursor-pointer whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[0.58rem] font-bold uppercase tracking-[0.14em] transition-all duration-200 ${
+										copied
+											? "border-[#1E1E1E] bg-[#1E1E1E] text-[#F4F3EF]"
+											: "border-[#1E1E1E]/20 bg-transparent text-[#6E6D68] hover:border-[#1E1E1E] hover:text-[#1E1E1E]"
+									}`}
+								>
+									{copied
+										? locale === "zh"
+											? "已复制 ✓"
+											: "COPIED ✓"
+										: locale === "zh"
+											? "复制邮箱"
+											: "COPY"}
+								</button>
+							</div>
+							<p
+								className={`mt-1.5 h-[18px] whitespace-nowrap text-[0.64rem] font-bold uppercase leading-[18px] text-[#6E6D68] ${
+									locale === "zh" ? "tracking-[0.16em]" : "tracking-[0.22em]"
+								}`}
+							>
+								{t("cssda.footer.location")}
+							</p>
+						</div>
 					</div>
 
-					<div className="flex flex-col items-start gap-4 md:items-end">
+					<div className="flex shrink-0 items-center gap-6">
 						<a
 							href={`mailto:${CONTACT_EMAIL}`}
-							className="text-[1rem] font-extrabold tracking-[0.02em] text-[#1E1E1E] underline decoration-[#1E1E1E]/30 underline-offset-4 transition hover:decoration-[#1E1E1E]"
+							className="cssda-lilac-tag min-w-[6.8rem] justify-center px-2 py-1 text-[0.72rem] font-extrabold uppercase tracking-[0.26em] text-[#1E1E1E]"
 						>
-							{CONTACT_EMAIL}
-						</a>
-						<p className="text-[0.68rem] font-bold uppercase tracking-[0.22em] text-[#6E6D68]">
-							{t("contact.location")}
-						</p>
-						<a
-							href={`mailto:${CONTACT_EMAIL}`}
-							className="cssda-lilac-tag mt-2 px-2 py-1 text-[0.72rem] font-extrabold uppercase tracking-[0.28em] text-[#1E1E1E]"
-						>
-							<span>EMAIL ME</span>
+							<span>{t("cssda.footer.sayHello")}</span>
 							<span aria-hidden>→</span>
 						</a>
-					</div>
-				</div>
 
-				{/* Back-to-top square thin-bordered button (CSSDA bottom-right detail) */}
-				<div className="mt-14 flex justify-end">
-					<button
-						type="button"
-						aria-label="Back to top"
-						onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-						className="flex h-10 w-10 cursor-pointer items-center justify-center border border-[#1E1E1E]/25 text-[#1E1E1E] transition hover:border-[#1E1E1E] hover:bg-[#1E1E1E] hover:text-[#F4F3EF]"
-					>
-						↑
-					</button>
+						<button
+							type="button"
+							aria-label={locale === "zh" ? "回到顶部" : "Back to top"}
+							onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+							className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center border border-[#1E1E1E]/25 text-[#1E1E1E] transition hover:border-[#1E1E1E] hover:bg-[#1E1E1E] hover:text-[#F4F3EF]"
+						>
+							↑
+						</button>
+					</div>
 				</div>
 			</section>
 
-			{/* CSSDA Signature 3-Column Minimal Footer */}
+			{/* CSSDA Signature 3-Column Minimal Footer (Locked Grid keeps center icons dead-center) */}
 			<footer className="border-t border-[#1E1E1E]/10 bg-[#F4F3EF]">
-				<div className="mx-auto flex min-h-[92px] w-full max-w-[1440px] flex-col items-center justify-between gap-4 px-5 py-6 sm:flex-row sm:px-8 lg:px-12">
-					<p className="text-[0.64rem] font-bold uppercase tracking-[0.22em] text-[#6E6D68]">
+				<div className="mx-auto flex min-h-[88px] w-full max-w-[1440px] flex-col items-center justify-between gap-4 px-5 py-6 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:px-8 lg:px-12">
+					<p className="whitespace-nowrap text-[0.64rem] font-bold uppercase tracking-[0.22em] text-[#6E6D68]">
 						JASON CHEN © 2026
 					</p>
 
-					<div className="flex items-center gap-6">
+					<div className="flex items-center justify-center gap-6">
 						{SOCIAL_LINKS.map((link) => (
 							<a
 								key={link.label}
@@ -138,8 +180,12 @@ export function CssdaFooter() {
 						</a>
 					</div>
 
-					<p className="text-[0.64rem] font-bold uppercase tracking-[0.22em] text-[#6E6D68]">
-						BUILD USEFUL. STAY CURIOUS.
+					<p
+						className={`whitespace-nowrap text-right text-[0.64rem] font-bold uppercase text-[#6E6D68] ${
+							locale === "zh" ? "tracking-[0.14em]" : "tracking-[0.22em]"
+						}`}
+					>
+						{t("cssda.footer.motto")}
 					</p>
 				</div>
 			</footer>

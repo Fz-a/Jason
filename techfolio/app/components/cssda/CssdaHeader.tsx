@@ -1,32 +1,35 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { isGateUnlocked } from "../../lib/gate";
+import { useLocale } from "../../lib/i18n";
+import { LocaleToggle } from "./LocaleToggle";
 
 const DESKTOP_NAV = [
-	{ label: "FEATURED", href: "#featured" },
-	{ label: "PROJECTS", href: "#projects" },
-	{ label: "ABOUT", href: "#about" },
-	{ label: "ARCHIVE", href: "/archive/" },
+	{ key: "cssda.nav.featured", href: "#featured" },
+	{ key: "cssda.nav.projects", href: "#projects" },
+	{ key: "cssda.nav.about", href: "#about" },
+	{ key: "cssda.nav.archive", href: "/archive/" },
 ] as const;
 
 const DRAWER_NAV = [
-	{ label: "HOME", href: "#top" },
-	{ label: "FEATURED WORKS", href: "#featured" },
-	{ label: "ALL PROJECTS", href: "#projects" },
-	{ label: "ABOUT & RESEARCH", href: "#about" },
-	{ label: "INTERACTIVE CLI", href: "#terminal" },
-	{ label: "ARCHIVE", href: "/archive/" },
-	{ label: "CONTACT", href: "#contact" },
+	{ key: "cssda.drawer.home", href: "#top" },
+	{ key: "cssda.drawer.featured", href: "#featured" },
+	{ key: "cssda.drawer.projects", href: "#projects" },
+	{ key: "cssda.drawer.about", href: "#about" },
+	{ key: "cssda.drawer.cli", href: "#terminal" },
+	{ key: "cssda.drawer.archive", href: "/archive/" },
+	{ key: "cssda.drawer.contact", href: "#contact" },
 ] as const;
 
 const GATED_NAV = [
-	{ label: "INTRODUCE", href: "/Introduce/" },
-	{ label: "JUPYTER", href: "/py/" },
-	{ label: "LOW-ALTITUDE", href: "/low-altitude/index.html" },
-	{ label: "STUDIO", href: "/studio/" },
+	{ key: "cssda.drawer.introduce", href: "/Introduce/" },
+	{ key: "cssda.drawer.jupyter", href: "/py/" },
+	{ key: "cssda.drawer.lowAltitude", href: "/low-altitude/index.html" },
+	{ key: "cssda.drawer.studio", href: "/studio/" },
 ] as const;
 
 function LockIcon() {
@@ -63,18 +66,36 @@ export function CssdaHeader({
 	onOpenTerminal: () => void;
 }) {
 	const router = useRouter();
+	const { locale, t } = useLocale();
 	const [menuOpen, setMenuOpen] = useState(false);
 	const [searchOpen, setSearchOpen] = useState(false);
 	const [scrolled, setScrolled] = useState(false);
 	const [scrollProgress, setScrollProgress] = useState(0);
+	const [activeSection, setActiveSection] = useState<string>("");
 	const searchInputRef = useRef<HTMLInputElement>(null);
 
 	useEffect(() => {
+		const trackedIds = ["featured", "projects", "about", "contact"];
 		const onScroll = () => {
 			setScrolled(window.scrollY > 18);
 			const max =
 				document.documentElement.scrollHeight - window.innerHeight;
-			setScrollProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+			setScrollProgress(
+				max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0,
+			);
+
+			// Scroll Spy: detect which top-level section is currently in view
+			let current = "";
+			if (window.scrollY > 160) {
+				for (const id of trackedIds) {
+					const el = document.getElementById(id);
+					if (!el) continue;
+					if (el.getBoundingClientRect().top <= 160) {
+						current = `#${id}`;
+					}
+				}
+			}
+			setActiveSection(current);
 		};
 		onScroll();
 		window.addEventListener("scroll", onScroll, { passive: true });
@@ -169,80 +190,78 @@ export function CssdaHeader({
 						style={{ width: `${scrollProgress * 100}%` }}
 					/>
 				</div>
-				<div className="mx-auto flex h-[76px] w-full max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
-					{/* Left: Geometric ribbon monogram + JasonChen wordmark */}
+
+				{/* Locked 3-Column Header Grid: keeps center navigation dead-center across EN <-> ZH */}
+				<div className="mx-auto flex h-[76px] w-full max-w-[1440px] items-center justify-between px-5 sm:px-8 md:grid md:grid-cols-[1fr_auto_1fr] lg:px-12">
+					{/* Left: Unified Z studio monogram + JasonChen wordmark */}
 					<a
 						href="#top"
 						onClick={(e) => {
 							e.preventDefault();
 							window.scrollTo({ top: 0, behavior: "smooth" });
 						}}
-						className="group flex items-center gap-2.5 text-[#1E1E1E]"
+						className="group flex w-fit shrink-0 items-center gap-2.5 text-[#1E1E1E]"
 					>
-						<svg
-							width="24"
-							height="24"
-							viewBox="0 0 28 28"
-							fill="none"
-							aria-hidden="true"
-							className="transition-transform duration-300 group-hover:rotate-6"
-						>
-							<path d="M14 2L24 12L18 18L14 14L20 8L14 2Z" fill="#1E1E1E" />
-							<path
-								d="M14 26L4 16L10 10L14 14L8 20L14 26Z"
-								fill="#1E1E1E"
-								fillOpacity="0.72"
+						<span className="relative block h-[24px] w-[24px] shrink-0 transition-transform duration-300 group-hover:scale-105">
+							<Image
+								src="/art/jason-logo.webp"
+								alt="Jason Chen logo"
+								fill
+								priority
+								sizes="24px"
+								className="object-contain"
 							/>
-							<rect
-								x="12"
-								y="12"
-								width="4"
-								height="4"
-								transform="rotate(45 14 14)"
-								fill="#D5C7EA"
-							/>
-						</svg>
-						<span className="text-[0.95rem] tracking-[-0.02em] text-[#1E1E1E]">
+						</span>
+						<span className="whitespace-nowrap text-[0.95rem] tracking-[-0.02em] text-[#1E1E1E]">
 							<strong className="font-extrabold">Jason</strong>
 							<span className="font-normal text-[#1E1E1E]/80">Chen</span>
 						</span>
 					</a>
 
-					{/* Center: Direct, human-friendly desktop navigation */}
+					{/* Center: Width-constrained desktop navigation with Scroll Spy indicator */}
 					<nav
 						aria-label="Primary navigation"
-						className="hidden items-center gap-8 md:flex"
+						className="hidden items-center justify-center gap-6 md:flex lg:gap-8"
 					>
-						{DESKTOP_NAV.map((item) =>
-							item.href.startsWith("#") ? (
+						{DESKTOP_NAV.map((item) => {
+							const isActive =
+								item.href.startsWith("#") && activeSection === item.href;
+							const cls = `cssda-nav-link relative min-w-[4.6rem] whitespace-nowrap py-1 text-center text-[0.64rem] font-bold uppercase tracking-[0.24em] transition-colors ${
+								isActive
+									? "text-[#1E1E1E]"
+									: "text-[#1E1E1E]/65 hover:text-[#1E1E1E]"
+							}`;
+							return item.href.startsWith("#") ? (
 								<a
-									key={item.label}
+									key={item.key}
 									href={item.href}
 									onClick={(e) => {
 										e.preventDefault();
 										handleAnchor(item.href);
 									}}
-									className="text-[0.64rem] font-bold uppercase tracking-[0.26em] text-[#1E1E1E]/72 transition-colors hover:text-[#1E1E1E]"
+									className={cls}
 								>
-									{item.label}
+									{t(item.key)}
+									<span
+										aria-hidden="true"
+										className={`absolute bottom-0 left-1/2 h-[1.5px] w-5 -translate-x-1/2 bg-[#1E1E1E] transition-all duration-300 ${
+											isActive ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
+										}`}
+									/>
 								</a>
 							) : (
-								<Link
-									key={item.label}
-									href={item.href}
-									className="text-[0.64rem] font-bold uppercase tracking-[0.26em] text-[#1E1E1E]/72 transition-colors hover:text-[#1E1E1E]"
-								>
-									{item.label}
+								<Link key={item.key} href={item.href} className={cls}>
+									{t(item.key)}
 								</Link>
-							),
-						)}
+							);
+						})}
 					</nav>
 
-					{/* Right: Search + Menu + Lilac-accented CONTACT button */}
-					<div className="flex items-center gap-4 sm:gap-6">
+					{/* Right: Fixed-slot Search + EN/中 Switch + Menu + Lilac CONTACT button */}
+					<div className="flex shrink-0 items-center justify-end gap-3 sm:gap-5">
 						<button
 							type="button"
-							aria-label="Search projects"
+							aria-label={locale === "zh" ? "搜索项目" : "Search projects"}
 							aria-expanded={searchOpen}
 							onClick={() => {
 								setSearchOpen((prev) => {
@@ -250,8 +269,10 @@ export function CssdaHeader({
 									return !prev;
 								});
 							}}
-							className={`flex h-8 w-8 cursor-pointer items-center justify-center transition-opacity hover:opacity-65 ${
-								searchOpen || searchQuery ? "text-[#1E1E1E]" : "text-[#1E1E1E]/80"
+							className={`flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center transition-opacity hover:opacity-65 ${
+								searchOpen || searchQuery
+									? "text-[#1E1E1E]"
+									: "text-[#1E1E1E]/80"
 							}`}
 						>
 							<svg
@@ -269,12 +290,17 @@ export function CssdaHeader({
 							</svg>
 						</button>
 
+						{/* Minimal Fixed-Width EN / 中 Language Switcher */}
+						<LocaleToggle />
+
 						<button
 							type="button"
-							aria-label="Open full navigation menu"
+							aria-label={
+								locale === "zh" ? "打开完整导航菜单" : "Open full navigation menu"
+							}
 							aria-expanded={menuOpen}
 							onClick={() => setMenuOpen(true)}
-							className="flex h-8 w-8 cursor-pointer flex-col items-center justify-center gap-[5px] text-[#1E1E1E] transition-opacity hover:opacity-65"
+							className="flex h-8 w-8 shrink-0 cursor-pointer flex-col items-center justify-center gap-[5px] text-[#1E1E1E] transition-opacity hover:opacity-65"
 						>
 							<span className="block h-[1.8px] w-5 bg-[#1E1E1E]" />
 							<span className="block h-[1.8px] w-5 bg-[#1E1E1E]" />
@@ -287,19 +313,19 @@ export function CssdaHeader({
 								e.preventDefault();
 								handleAnchor("#contact");
 							}}
-							className="cssda-lilac-tag px-1 py-0.5 text-[0.68rem] font-extrabold uppercase tracking-[0.26em] text-[#1E1E1E]"
+							className="cssda-lilac-tag min-w-[4.8rem] justify-center px-1 py-0.5 text-[0.68rem] font-extrabold uppercase tracking-[0.26em] text-[#1E1E1E]"
 						>
-							CONTACT
+							{t("cssda.nav.contact")}
 						</Link>
 					</div>
 				</div>
 
-				{/* Non-intrusive inline search bar (no forced scroll hijack while typing) */}
+				{/* Non-intrusive inline search bar */}
 				{searchOpen ? (
 					<div className="border-t border-[#1E1E1E]/8 bg-[#F4F3EF] px-5 py-3 sm:px-8 lg:px-12">
 						<div className="mx-auto flex max-w-[1260px] items-center gap-3">
-							<span className="text-[0.62rem] font-bold uppercase tracking-[0.24em] text-[#6E6D68]">
-								SEARCH
+							<span className="shrink-0 whitespace-nowrap text-[0.62rem] font-bold uppercase tracking-[0.22em] text-[#6E6D68]">
+								{t("cssda.search.label")}
 							</span>
 							<input
 								ref={searchInputRef}
@@ -311,25 +337,25 @@ export function CssdaHeader({
 										scrollToProjects();
 									}
 								}}
-								placeholder="Type keyword (RTK, AGV, UAV, Jetson, CVTE, Smart Helmet) and press Enter..."
+								placeholder={t("cssda.search.placeholder")}
 								className="w-full border-b border-[#1E1E1E]/25 bg-transparent py-1 text-[0.88rem] text-[#1E1E1E] placeholder:text-[#6E6D68]/65 focus:border-[#1E1E1E] focus:outline-none"
 							/>
 							{searchQuery.trim() ? (
 								<button
 									type="button"
 									onClick={scrollToProjects}
-									className="shrink-0 cursor-pointer bg-[#1E1E1E] px-3 py-1 text-[0.6rem] font-bold uppercase tracking-[0.2em] text-[#F4F3EF] transition hover:opacity-85"
+									className="shrink-0 cursor-pointer whitespace-nowrap bg-[#1E1E1E] px-3 py-1 text-[0.6rem] font-bold uppercase tracking-[0.18em] text-[#F4F3EF] transition hover:opacity-85"
 								>
-									{matchCount} FOUND ↓
+									{matchCount} {t("cssda.search.found")}
 								</button>
 							) : null}
 							{searchQuery ? (
 								<button
 									type="button"
 									onClick={() => onSearchChange("")}
-									className="shrink-0 cursor-pointer text-[0.62rem] font-bold uppercase tracking-[0.2em] text-[#6E6D68] hover:text-[#1E1E1E]"
+									className="shrink-0 cursor-pointer whitespace-nowrap text-[0.62rem] font-bold uppercase tracking-[0.18em] text-[#6E6D68] hover:text-[#1E1E1E]"
 								>
-									CLEAR
+									{t("cssda.search.clear")}
 								</button>
 							) : null}
 							<button
@@ -338,9 +364,9 @@ export function CssdaHeader({
 									onSearchChange("");
 									setSearchOpen(false);
 								}}
-								className="shrink-0 cursor-pointer text-[0.62rem] font-bold uppercase tracking-[0.2em] text-[#1E1E1E]/70 hover:text-[#1E1E1E]"
+								className="shrink-0 cursor-pointer whitespace-nowrap text-[0.62rem] font-bold uppercase tracking-[0.18em] text-[#1E1E1E]/70 hover:text-[#1E1E1E]"
 							>
-								CLOSE
+								{t("cssda.search.close")}
 							</button>
 						</div>
 					</div>
@@ -356,52 +382,56 @@ export function CssdaHeader({
 					className="fixed inset-0 z-50 flex items-center justify-center bg-[#F4F3EF]/95 backdrop-blur-md"
 				>
 					<div className="mx-auto w-full max-w-[300px] px-6 py-10">
-						<button
-							type="button"
-							aria-label="Close navigation menu"
-							onClick={() => setMenuOpen(false)}
-							className="mb-10 block cursor-pointer text-[#6E6D68] transition-colors hover:text-[#1E1E1E]"
-						>
-							<svg
-								width="20"
-								height="20"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth="1.8"
+						<div className="mb-10 flex items-center justify-between">
+							<button
+								type="button"
+								aria-label="Close navigation menu"
+								onClick={() => setMenuOpen(false)}
+								className="block cursor-pointer text-[#6E6D68] transition-colors hover:text-[#1E1E1E]"
 							>
-								<path d="M18 6 6 18" />
-								<path d="m6 6 12 12" />
-							</svg>
-						</button>
+								<svg
+									width="20"
+									height="20"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									strokeWidth="1.8"
+								>
+									<path d="M18 6 6 18" />
+									<path d="m6 6 12 12" />
+								</svg>
+							</button>
+
+							<LocaleToggle />
+						</div>
 
 						<nav className="flex flex-col gap-5">
 							{DRAWER_NAV.map((item) => (
 								<button
-									key={item.label}
+									key={item.key}
 									type="button"
 									onClick={() => handleAnchor(item.href)}
-									className="w-fit cursor-pointer text-left text-[0.86rem] font-bold uppercase tracking-[0.32em] text-[#1E1E1E]/75 transition-colors hover:text-[#1E1E1E]"
+									className="w-fit cursor-pointer whitespace-nowrap text-left text-[0.86rem] font-bold uppercase tracking-[0.26em] text-[#1E1E1E]/75 transition-colors hover:text-[#1E1E1E]"
 								>
-									{item.label}
+									{t(item.key)}
 								</button>
 							))}
 						</nav>
 
 						<div className="mt-9 border-t border-[#1E1E1E]/10 pt-7">
-							<p className="mb-4 text-[0.58rem] font-semibold uppercase tracking-[0.28em] text-[#6E6D68]/75">
-								PRIVATE SPACES (PASSWORD)
+							<p className="mb-4 text-[0.58rem] font-semibold uppercase tracking-[0.24em] text-[#6E6D68]/75">
+								{t("cssda.drawer.private")}
 							</p>
 							<div className="flex flex-col gap-3.5">
 								{GATED_NAV.map((item) => (
 									<button
-										key={item.label}
+										key={item.key}
 										type="button"
 										onClick={() => handleGated(item.href)}
-										className="inline-flex w-fit cursor-pointer items-center gap-2 text-left text-[0.74rem] font-normal uppercase tracking-[0.28em] text-[#6E6D68] transition-colors hover:text-[#1E1E1E]"
+										className="inline-flex w-fit cursor-pointer items-center gap-2 whitespace-nowrap text-left text-[0.74rem] font-normal uppercase tracking-[0.24em] text-[#6E6D68] transition-colors hover:text-[#1E1E1E]"
 									>
 										<LockIcon />
-										<span>{item.label}</span>
+										<span>{t(item.key)}</span>
 									</button>
 								))}
 							</div>

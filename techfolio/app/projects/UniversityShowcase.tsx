@@ -31,7 +31,7 @@ function MediaFrame({
 
 function Eyebrow({ children }: { children: string }) {
   return (
-    <p className="text-[0.64rem] font-semibold uppercase tracking-[0.28em] text-[#7A8A86]">
+    <p className="text-[0.64rem] font-semibold uppercase tracking-[0.28em] text-[#6E6D68]">
       {children}
     </p>
   );
@@ -40,7 +40,7 @@ function Eyebrow({ children }: { children: string }) {
 function DocImage({
   image,
   className = "",
-  frameClassName = "bg-[#F5F5F3]",
+  frameClassName = "bg-[#E1DDD3]",
   imgClassName = "h-auto w-full object-contain",
   priority = false,
 }: {
@@ -68,7 +68,7 @@ function DocImage({
         </div>
       </ZoomableFrame>
       {image.caption ? (
-        <figcaption className="mt-2.5 text-center text-[0.66rem] font-medium tracking-[0.06em] text-[#8A9692]">
+        <figcaption className="mt-2.5 text-center text-[0.66rem] font-medium tracking-[0.06em] text-[#6E6D68]">
           {image.caption}
         </figcaption>
       ) : null}
@@ -86,14 +86,14 @@ function Spread({ spread }: { spread: ShowcaseSpread }) {
             {spread.title}
           </h2>
           {spread.subtitle ? (
-            <p className="mx-auto mt-3 max-w-[26rem] text-center text-[0.92rem] leading-7 text-[#5C6763]">
+            <p className="mx-auto mt-3 max-w-[26rem] text-center text-[0.92rem] leading-7 text-[#5C5B56]">
               {spread.subtitle}
             </p>
           ) : null}
           <DocImage
             image={spread.image}
             className={`mx-auto mt-9 ${spread.image.width / spread.image.height > 1.2 ? "max-w-none" : "max-w-[420px]"}`}
-            frameClassName="overflow-hidden rounded-[1rem] bg-[#F5F5F3]"
+            frameClassName="overflow-hidden border border-[#1E1E1E]/10 bg-[#E1DDD3]"
             imgClassName={
               spread.image.width / spread.image.height > 1.2
                 ? "h-auto w-full object-cover"
@@ -110,7 +110,7 @@ function Spread({ spread }: { spread: ShowcaseSpread }) {
           <h2 className="mt-5 whitespace-pre-line text-[2rem] font-semibold leading-[1.02] tracking-[-0.03em] text-[#111] sm:text-[2.45rem]">
             {spread.title}
           </h2>
-          <p className="mt-4 max-w-[34rem] text-[0.92rem] leading-7 text-[#5C6763]">
+          <p className="mt-4 max-w-[34rem] text-[0.92rem] leading-7 text-[#5C5B56]">
             {spread.subtitle}
           </p>
           {spread.image ? (
@@ -128,7 +128,7 @@ function Spread({ spread }: { spread: ShowcaseSpread }) {
           >
             {spread.heading}
           </h3>
-          <div className="mt-4 max-w-[34rem] space-y-3.5 text-[0.9rem] leading-7 text-[#4A5551]">
+          <div className="mt-4 max-w-[34rem] space-y-3.5 text-[0.9rem] leading-7 text-[#3A3936]">
             {spread.body.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
@@ -142,7 +142,7 @@ function Spread({ spread }: { spread: ShowcaseSpread }) {
           <h3 className="text-[1.2rem] font-semibold tracking-[-0.02em] text-[#111] sm:text-[1.35rem]">
             {spread.heading}
           </h3>
-          <ul className="mt-5 space-y-0 text-[0.9rem] leading-7 text-[#4A5551]">
+          <ul className="mt-5 space-y-0 text-[0.9rem] leading-7 text-[#3A3936]">
             {spread.items.map((item) => (
               <li
                 key={item}
@@ -168,7 +168,7 @@ function Spread({ spread }: { spread: ShowcaseSpread }) {
             </h3>
           ) : null}
           {spread.body?.length ? (
-            <div className="mt-4 max-w-[34rem] space-y-3 text-[0.9rem] leading-7 text-[#4A5551]">
+            <div className="mt-4 max-w-[34rem] space-y-3 text-[0.9rem] leading-7 text-[#3A3936]">
               {spread.body.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -179,8 +179,8 @@ function Spread({ spread }: { spread: ShowcaseSpread }) {
             className={spread.heading || spread.body ? "mt-7" : ""}
             frameClassName={
               spread.imageTone === "dark"
-                ? "overflow-hidden rounded-[1.15rem] bg-[#111] ring-1 ring-black/[0.08]"
-                : "overflow-hidden rounded-[1.15rem] bg-[#F5F5F3] ring-1 ring-black/[0.04]"
+                ? "overflow-hidden border border-[#1E1E1E]/10 bg-[#111] ring-1 ring-black/[0.08]"
+                : "overflow-hidden border border-[#1E1E1E]/10 bg-[#E1DDD3] ring-1 ring-black/[0.04]"
             }
             priority
           />
@@ -189,12 +189,12 @@ function Spread({ spread }: { spread: ShowcaseSpread }) {
 
     case "hardware-stage":
       return (
-        <section className="border-b border-black/[0.06] bg-[#FAFAF8] px-6 py-12 sm:px-10 sm:py-14">
+        <section className="border-b border-black/[0.06] bg-[#EFECE5] px-6 py-12 sm:px-10 sm:py-14">
           <Eyebrow>{spread.eyebrow}</Eyebrow>
           <h3 className="mt-3 text-[1.35rem] font-semibold tracking-[-0.02em] text-[#111] sm:text-[1.55rem]">
             {spread.heading}
           </h3>
-          <div className="mt-4 max-w-[34rem] space-y-3 text-[0.9rem] leading-7 text-[#4A5551]">
+          <div className="mt-4 max-w-[34rem] space-y-3 text-[0.9rem] leading-7 text-[#3A3936]">
             {spread.body.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
@@ -249,10 +249,10 @@ function Spread({ spread }: { spread: ShowcaseSpread }) {
                 return (
                   <article
                     key={image.src + (image.caption ?? "")}
-                    className={`flex flex-col overflow-hidden rounded-[1.15rem] bg-white shadow-[0_18px_40px_rgba(22,43,38,0.07)] ring-1 ring-black/[0.04] ${staggered}`}
+                    className={`flex flex-col overflow-hidden border border-[#1E1E1E]/10 bg-white shadow-[0_18px_40px_rgba(30,30,30,0.07)] ring-1 ring-black/[0.04] ${staggered}`}
                   >
                     <div className="flex items-center justify-between px-4 pt-4 sm:px-5 sm:pt-5">
-                      <p className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#8A9692]">
+                      <p className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#6E6D68]">
                         {label || `Panel ${index + 1}`}
                       </p>
                       <p className="text-[0.62rem] font-medium tracking-[0.08em] text-[#B0BAB6]">
@@ -302,7 +302,7 @@ function Spread({ spread }: { spread: ShowcaseSpread }) {
             </h3>
           ) : null}
           {spread.body?.length ? (
-            <div className="mt-4 max-w-[34rem] space-y-3 text-[0.9rem] leading-7 text-[#4A5551]">
+            <div className="mt-4 max-w-[34rem] space-y-3 text-[0.9rem] leading-7 text-[#3A3936]">
               {spread.body.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -347,10 +347,10 @@ function Spread({ spread }: { spread: ShowcaseSpread }) {
               return (
                 <article
                   key={image.src + (image.caption ?? "")}
-                  className="flex flex-col overflow-hidden rounded-[1.05rem] bg-white shadow-[0_14px_32px_rgba(22,43,38,0.06)] ring-1 ring-black/[0.04]"
+                  className="flex flex-col overflow-hidden rounded-[1.05rem] bg-white shadow-[0_14px_32px_rgba(30,30,30,0.06)] ring-1 ring-black/[0.04]"
                 >
                   <div className="flex items-center justify-between px-3 pt-3 sm:px-4 sm:pt-4">
-                    <p className="text-[0.58rem] font-semibold uppercase tracking-[0.18em] text-[#8A9692]">
+                    <p className="text-[0.58rem] font-semibold uppercase tracking-[0.18em] text-[#6E6D68]">
                       {label || `0${index + 1}`}
                     </p>
                     <p className="text-[0.58rem] font-medium tracking-[0.08em] text-[#B0BAB6]">
@@ -408,7 +408,7 @@ function Spread({ spread }: { spread: ShowcaseSpread }) {
                 key={column.title}
                 className="rounded-[1.05rem] bg-[#F6F7F5] px-4 py-5 ring-1 ring-black/[0.04] sm:px-5"
               >
-                <p className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#8A9692]">
+                <p className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#6E6D68]">
                   {column.title}
                 </p>
                 <ul className="mt-4 space-y-2.5">
@@ -429,7 +429,7 @@ function Spread({ spread }: { spread: ShowcaseSpread }) {
             <DocImage
               image={spread.diagram}
               className="mt-8"
-              frameClassName="overflow-hidden rounded-[1rem] bg-[#111] ring-1 ring-black/[0.08]"
+              frameClassName="overflow-hidden border border-[#1E1E1E]/10 bg-[#111] ring-1 ring-black/[0.08]"
             />
           ) : null}
         </section>
@@ -442,7 +442,7 @@ function Spread({ spread }: { spread: ShowcaseSpread }) {
           <h3 className="mt-3 text-center text-[1.35rem] font-semibold tracking-[-0.02em] text-[#111] sm:text-[1.55rem]">
             {spread.heading}
           </h3>
-          <div className="mx-auto mt-4 max-w-[28rem] space-y-3 text-center text-[0.9rem] leading-7 text-[#4A5551]">
+          <div className="mx-auto mt-4 max-w-[28rem] space-y-3 text-center text-[0.9rem] leading-7 text-[#3A3936]">
             {spread.body.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
@@ -450,7 +450,7 @@ function Spread({ spread }: { spread: ShowcaseSpread }) {
           <div className="mx-auto mt-9 flex max-w-[380px] items-end justify-center gap-4 sm:gap-5">
             {spread.images.map((image) => (
               <figure key={image.src + (image.caption ?? "")} className="w-[42%]">
-                <div className="overflow-hidden rounded-[1.1rem] bg-[#F5F5F3] p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.1)] ring-1 ring-black/[0.06]">
+                <div className="overflow-hidden rounded-[1.1rem] bg-[#E1DDD3] p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.1)] ring-1 ring-black/[0.06]">
                   <Image
                     src={image.src}
                     alt={image.alt}
@@ -460,7 +460,7 @@ function Spread({ spread }: { spread: ShowcaseSpread }) {
                   />
                 </div>
                 {image.caption ? (
-                  <figcaption className="mt-2.5 text-center text-[0.64rem] font-medium tracking-[0.08em] text-[#8A9692]">
+                  <figcaption className="mt-2.5 text-center text-[0.64rem] font-medium tracking-[0.08em] text-[#6E6D68]">
                     {image.caption}
                   </figcaption>
                 ) : null}
@@ -486,7 +486,7 @@ function Spread({ spread }: { spread: ShowcaseSpread }) {
               <h3 className="text-[1.2rem] font-semibold tracking-[-0.02em] text-[#111] sm:text-[1.35rem]">
                 {spread.heading}
               </h3>
-              <div className="mt-4 space-y-3.5 text-[0.9rem] leading-7 text-[#4A5551]">
+              <div className="mt-4 space-y-3.5 text-[0.9rem] leading-7 text-[#3A3936]">
                 {spread.body.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
@@ -592,34 +592,45 @@ export function ShowcaseDocument({
   sectionLabel = "University",
   className = "",
   zoomable = true,
+  embedded = false,
 }: {
   item: UniversityShowcase;
   sectionLabel?: string;
   className?: string;
   /** Studio preview: show photos as static figures (no lightbox). */
   zoomable?: boolean;
+  /** Omit outer white sheet & duplicate header/footer when embedded inside CssdaProjectModal. */
+  embedded?: boolean;
 }) {
   return (
     <ShowcaseMediaCtx.Provider value={{ zoomable }}>
       <article
-        className={`bg-white text-[#111] ${className || "shadow-[0_24px_80px_rgba(0,0,0,0.28)]"}`}
+        className={
+          embedded
+            ? `bg-[#F4F3EF] text-[#1E1E1E] ${className}`
+            : `bg-[#F4F3EF] text-[#1E1E1E] ${className || "shadow-[0_24px_80px_rgba(30,30,30,0.22)]"}`
+        }
       >
-        <div className="flex items-center justify-between border-b border-black/[0.06] px-6 py-3.5 sm:px-8">
-          <p className="text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-[#8A9692]">
-            Product Brief
-          </p>
-          <p className="text-[0.62rem] font-medium tracking-[0.1em] text-[#8A9692]">
-            {sectionLabel}
-          </p>
-        </div>
+        {!embedded ? (
+          <div className="flex items-center justify-between border-b border-[#1E1E1E]/10 px-6 py-3.5 sm:px-8">
+            <p className="text-[0.62rem] font-bold uppercase tracking-[0.24em] text-[#6E6D68]">
+              Product Brief
+            </p>
+            <p className="text-[0.62rem] font-medium tracking-[0.1em] text-[#6E6D68]">
+              {sectionLabel}
+            </p>
+          </div>
+        ) : null}
         {item.spreads.map((spread, index) => (
           <Spread key={`${spread.type}-${index}`} spread={spread} />
         ))}
-        <footer className="px-8 py-10 text-center sm:px-12">
-          <p className="text-[0.64rem] font-medium tracking-[0.16em] text-[#8A9692]">
-            End of brief
-          </p>
-        </footer>
+        {!embedded ? (
+          <footer className="px-8 py-10 text-center sm:px-12">
+            <p className="text-[0.64rem] font-medium tracking-[0.16em] text-[#6E6D68]">
+              End of brief
+            </p>
+          </footer>
+        ) : null}
       </article>
     </ShowcaseMediaCtx.Provider>
   );
@@ -663,12 +674,12 @@ function ThemeStorySection({
     hero && hero.type === "product-hero" ? hero.image : undefined;
 
   return (
-    <section className="overflow-hidden rounded-[1.25rem] border border-[#0F4C45]/12 bg-[#DDE7DE] shadow-[0_12px_28px_rgba(22,43,38,0.05)]">
-      <div className="border-b border-[#0F4C45]/10 px-5 py-4 sm:px-7 sm:py-5">
-        <p className="text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-[#0F4C45]">
+    <section className="overflow-hidden rounded-[1.25rem] border border-[#1E1E1E]/12 bg-[#DDE7DE] shadow-[0_12px_28px_rgba(30,30,30,0.05)]">
+      <div className="border-b border-[#1E1E1E]/10 px-5 py-4 sm:px-7 sm:py-5">
+        <p className="text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-[#1E1E1E]">
           {sectionLabel} · {String(index + 1).padStart(2, "0")}
         </p>
-        <h2 className="mt-2 text-[1.35rem] font-extrabold tracking-tight text-[#162b26] sm:text-[1.55rem]">
+        <h2 className="mt-2 text-[1.35rem] font-extrabold tracking-tight text-[#1E1E1E] sm:text-[1.55rem]">
           {item.title}
         </h2>
         <p className="mt-1.5 text-[0.86rem] leading-6 text-[#4D5D59]">
@@ -677,7 +688,7 @@ function ThemeStorySection({
       </div>
 
       {heroImage ? (
-        <div className="border-b border-[#0F4C45]/10 bg-[#F7F1E8]">
+        <div className="border-b border-[#1E1E1E]/10 bg-[#F4F3EF]">
           <MediaFrame image={heroImage} className="block w-full">
             <Image
               src={heroImage.src}
@@ -688,7 +699,7 @@ function ThemeStorySection({
             />
           </MediaFrame>
           {heroImage.caption ? (
-            <p className="px-5 py-3 text-[0.72rem] leading-5 text-[#6A7A76] sm:px-7">
+            <p className="px-5 py-3 text-[0.72rem] leading-5 text-[#6E6D68] sm:px-7">
               {heroImage.caption}
             </p>
           ) : null}
@@ -719,8 +730,8 @@ function ThemeSpread({
     case "product-hero":
       if (skipHeroImage) {
         return spread.subtitle ? (
-          <div className="border-b border-[#0F4C45]/08 py-5 last:border-0">
-            <p className="max-w-[40rem] text-[0.9rem] leading-7 text-[#3E514D]">
+          <div className="border-b border-[#1E1E1E]/08 py-5 last:border-0">
+            <p className="max-w-[40rem] text-[0.9rem] leading-7 text-[#3A3936]">
               {spread.subtitle}
             </p>
           </div>
@@ -730,20 +741,20 @@ function ThemeSpread({
 
     case "prose":
       return (
-        <div className="border-b border-[#0F4C45]/08 py-5 last:border-0">
+        <div className="border-b border-[#1E1E1E]/08 py-5 last:border-0">
           {spread.eyebrow ? (
-            <p className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#0F4C45]">
+            <p className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#1E1E1E]">
               {spread.eyebrow}
             </p>
           ) : null}
           <h3
-            className={`text-[1.08rem] font-extrabold tracking-tight text-[#162b26] sm:text-[1.15rem] ${
+            className={`text-[1.08rem] font-extrabold tracking-tight text-[#1E1E1E] sm:text-[1.15rem] ${
               spread.eyebrow ? "mt-2" : ""
             }`}
           >
             {spread.heading}
           </h3>
-          <div className="mt-3 max-w-[40rem] space-y-3 text-[0.9rem] leading-7 text-[#3E514D]">
+          <div className="mt-3 max-w-[40rem] space-y-3 text-[0.9rem] leading-7 text-[#3A3936]">
             {spread.body.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
@@ -753,17 +764,17 @@ function ThemeSpread({
 
     case "feature-list":
       return (
-        <div className="border-b border-[#0F4C45]/08 py-5 last:border-0">
-          <h3 className="text-[1.08rem] font-extrabold tracking-tight text-[#162b26] sm:text-[1.15rem]">
+        <div className="border-b border-[#1E1E1E]/08 py-5 last:border-0">
+          <h3 className="text-[1.08rem] font-extrabold tracking-tight text-[#1E1E1E] sm:text-[1.15rem]">
             {spread.heading}
           </h3>
           <ul className="mt-3 space-y-2">
             {spread.items.map((line) => (
               <li
                 key={line}
-                className="flex gap-2.5 text-[0.88rem] leading-6 text-[#3E514D]"
+                className="flex gap-2.5 text-[0.88rem] leading-6 text-[#3A3936]"
               >
-                <span className="mt-[0.55em] h-1 w-1 shrink-0 rounded-full bg-[#0F4C45]/5" />
+                <span className="mt-[0.55em] h-1 w-1 shrink-0 rounded-full bg-[#1E1E1E]/5" />
                 <span>{line}</span>
               </li>
             ))}
@@ -773,15 +784,15 @@ function ThemeSpread({
 
     case "duo":
       return (
-        <div className="border-b border-[#0F4C45]/08 py-5 last:border-0">
+        <div className="border-b border-[#1E1E1E]/08 py-5 last:border-0">
           {spread.eyebrow ? (
-            <p className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#0F4C45]">
+            <p className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#1E1E1E]">
               {spread.eyebrow}
             </p>
           ) : null}
           {spread.heading ? (
             <h3
-              className={`text-[1.08rem] font-extrabold tracking-tight text-[#162b26] sm:text-[1.15rem] ${
+              className={`text-[1.08rem] font-extrabold tracking-tight text-[#1E1E1E] sm:text-[1.15rem] ${
                 spread.eyebrow ? "mt-2" : ""
               }`}
             >
@@ -789,7 +800,7 @@ function ThemeSpread({
             </h3>
           ) : null}
           {spread.body?.length ? (
-            <div className="mt-3 max-w-[40rem] space-y-2 text-[0.9rem] leading-7 text-[#3E514D]">
+            <div className="mt-3 max-w-[40rem] space-y-2 text-[0.9rem] leading-7 text-[#3A3936]">
               {spread.body.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -799,7 +810,7 @@ function ThemeSpread({
             {spread.images.map((image) => (
               <figure
                 key={image.src}
-                className="overflow-hidden rounded-[0.85rem] border border-[#0F4C45]/10 bg-[#F7F1E8]"
+                className="overflow-hidden rounded-[0.85rem] border border-[#1E1E1E]/10 bg-[#F4F3EF]"
               >
                 <Image
                   src={image.src}
@@ -809,7 +820,7 @@ function ThemeSpread({
                   className="h-auto w-full object-cover"
                 />
                 {image.caption ? (
-                  <figcaption className="px-3 py-2.5 text-[0.72rem] text-[#6A7A76]">
+                  <figcaption className="px-3 py-2.5 text-[0.72rem] text-[#6E6D68]">
                     {image.caption}
                   </figcaption>
                 ) : null}
@@ -821,15 +832,15 @@ function ThemeSpread({
 
     case "image-full":
       return (
-        <div className="border-b border-[#0F4C45]/08 py-5 last:border-0">
+        <div className="border-b border-[#1E1E1E]/08 py-5 last:border-0">
           {spread.eyebrow ? (
-            <p className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#0F4C45]">
+            <p className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#1E1E1E]">
               {spread.eyebrow}
             </p>
           ) : null}
           {spread.heading ? (
             <h3
-              className={`text-[1.08rem] font-extrabold tracking-tight text-[#162b26] sm:text-[1.15rem] ${
+              className={`text-[1.08rem] font-extrabold tracking-tight text-[#1E1E1E] sm:text-[1.15rem] ${
                 spread.eyebrow ? "mt-2" : ""
               }`}
             >
@@ -837,13 +848,13 @@ function ThemeSpread({
             </h3>
           ) : null}
           {spread.body?.length ? (
-            <div className="mt-3 max-w-[40rem] space-y-2 text-[0.9rem] leading-7 text-[#3E514D]">
+            <div className="mt-3 max-w-[40rem] space-y-2 text-[0.9rem] leading-7 text-[#3A3936]">
               {spread.body.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
           ) : null}
-          <figure className="mt-4 overflow-hidden rounded-[0.85rem] border border-[#0F4C45]/10 bg-[#F7F1E8]">
+          <figure className="mt-4 overflow-hidden rounded-[0.85rem] border border-[#1E1E1E]/10 bg-[#F4F3EF]">
             <Image
               src={spread.image.src}
               alt={spread.image.alt}
@@ -852,7 +863,7 @@ function ThemeSpread({
               className="h-auto w-full object-cover"
             />
             {spread.image.caption ? (
-              <figcaption className="px-3 py-2.5 text-[0.72rem] text-[#6A7A76]">
+              <figcaption className="px-3 py-2.5 text-[0.72rem] text-[#6E6D68]">
                 {spread.image.caption}
               </figcaption>
             ) : null}
@@ -881,12 +892,12 @@ function ShowcaseCard({
       type="button"
       onClick={onOpen}
       style={{ animationDelay: `${index * 70}ms` }}
-      className={`group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[1.25rem] border border-[#0F4C45]/12 bg-[#DDE7DE] text-left shadow-[0_12px_28px_rgba(22,43,38,0.05)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_40px_rgba(22,43,38,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F4C45] motion-safe:animate-[uniCardIn_0.55s_ease_both] ${
+      className={`group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[1.25rem] border border-[#1E1E1E]/12 bg-[#DDE7DE] text-left shadow-[0_12px_28px_rgba(30,30,30,0.05)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_40px_rgba(30,30,30,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E1E1E] motion-safe:animate-[uniCardIn_0.55s_ease_both] ${
         featured ? "min-h-[320px] sm:min-h-[380px]" : ""
       }`}
     >
       <div
-        className={`relative overflow-hidden bg-[#F7F1E8] ${
+        className={`relative overflow-hidden bg-[#F4F3EF] ${
           featured ? "min-h-[220px] flex-1 sm:min-h-0" : "aspect-[16/10]"
         }`}
       >
@@ -901,23 +912,23 @@ function ShowcaseCard({
       </div>
 
       <div
-        className={`relative z-[1] border-t border-[#0F4C45]/08 bg-[#DDE7DE] ${
+        className={`relative z-[1] border-t border-[#1E1E1E]/08 bg-[#DDE7DE] ${
           featured ? "p-5 sm:p-6" : "p-4 sm:p-5"
         }`}
       >
         <div className="flex items-center justify-between gap-3">
-          <p className="text-[0.64rem] font-semibold uppercase tracking-[0.2em] text-[#0F4C45]">
+          <p className="text-[0.64rem] font-semibold uppercase tracking-[0.2em] text-[#1E1E1E]">
             Open brief
           </p>
           <span
             aria-hidden
-            className="text-[0.85rem] text-[#0F4C45] transition duration-300 group-hover:translate-x-0.5"
+            className="text-[0.85rem] text-[#1E1E1E] transition duration-300 group-hover:translate-x-0.5"
           >
             →
           </span>
         </div>
         <h2
-          className={`mt-2 font-extrabold leading-snug tracking-tight text-[#162b26] ${
+          className={`mt-2 font-extrabold leading-snug tracking-tight text-[#1E1E1E] ${
             featured
               ? "text-[1.18rem] sm:text-[1.28rem]"
               : "text-[1.02rem] sm:text-[1.08rem]"
@@ -1016,7 +1027,7 @@ export function UniversityShowcase({
 
       {active ? (
         <div
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-[rgba(10,22,20,0.62)] p-3 backdrop-blur-[2px] sm:p-6"
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-[rgba(30,30,30,0.60)] p-3 backdrop-blur-[2px] sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
