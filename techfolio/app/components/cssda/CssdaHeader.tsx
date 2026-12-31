@@ -26,6 +26,7 @@ const DRAWER_NAV = [
 ] as const;
 
 const GATED_NAV = [
+	{ key: "cssda.drawer.graduate", href: "/graduate/" },
 	{ key: "cssda.drawer.introduce", href: "/Introduce/" },
 	{ key: "cssda.drawer.jupyter", href: "/py/" },
 	{ key: "cssda.drawer.lowAltitude", href: "/low-altitude/index.html" },

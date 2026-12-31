@@ -7,12 +7,15 @@ import type { BriefStore } from "../../lib/brief-types";
 import { useLocale } from "../../lib/i18n";
 import { imageFocusStyle } from "../../lib/image-focus";
 import type { MakeDiyItem } from "../../projects/make-essay";
-import type { ProjectCatalogGroup } from "../../projects/project-catalog";
-import { matchesProjectQuery, type CssdaProjectItem } from "./catalog";
+import {
+	matchesProjectQuery,
+	type CssdaCatalogGroup,
+	type CssdaProjectItem,
+} from "./catalog";
 import { CssdaProjectModal } from "./CssdaProjectModal";
 import { Reveal } from "./Reveal";
 
-const FILTER_TABS: { id: "all" | ProjectCatalogGroup; labelKey: string }[] = [
+const FILTER_TABS: { id: "all" | CssdaCatalogGroup; labelKey: string }[] = [
 	{ id: "all", labelKey: "cssda.filter.all" },
 	{ id: "work", labelKey: "cssda.filter.work" },
 	{ id: "companies", labelKey: "cssda.filter.companies" },
@@ -128,7 +131,7 @@ export function CssdaProjectGrid({
 	onClearSearch: () => void;
 }) {
 	const { t } = useLocale();
-	const [activeGroup, setActiveGroup] = useState<"all" | ProjectCatalogGroup>(
+	const [activeGroup, setActiveGroup] = useState<"all" | CssdaCatalogGroup>(
 		"all",
 	);
 	const [showAll, setShowAll] = useState(false);

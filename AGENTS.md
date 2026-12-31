@@ -32,3 +32,12 @@ Use Conventional Commits, matching the current history: `feat: ...`, `fix: ...`,
 ## Security & Configuration Tips
 
 Do not commit secrets, tokens, or service keys in config files. Keep deployment-specific settings in the target platform environment, and review generated files such as `dist`, `src/constants/lqips.json`, and `src/constants/icons.ts` before committing them.
+
+## Techfolio Graduate Log Workflow (`研途纪事` — Private Password-Gated Space)
+
+When the user provides photos and describes a graduate-school event (competition, class talk/lecture, research experiment, or milestone) to add to their private graduate log:
+
+- Follow the full SOP in `techfolio/docs/GRADUATE-LOG-WORKFLOW.md`.
+- Write a bilingual (EN + ZH) manifest JSON and run `node techfolio/scripts/add-graduate-entry.mjs --manifest <manifest.json>`.
+- The script automatically EXIF-orients and converts photos to WebP in `techfolio/public/experience/graduate/<id>/` and upserts the card into `techfolio/content/graduate-log.json`.
+- Graduate entries are strictly private and ONLY displayed on the password-gated `/graduate/` page (reachable via the header drawer under `PRIVATE SPACES (PASSWORD)`), never exposed in the public homepage gallery.

@@ -1,4 +1,9 @@
+import graduateLogRaw from "../../../content/graduate-log.json";
 import type { BriefStore } from "../../lib/brief-types";
+import type {
+	GraduateCategory,
+	GraduateEntry,
+} from "../../lib/graduate-types";
 import type { Locale } from "../../lib/i18n";
 import {
 	listProjectCatalog,
@@ -15,6 +20,8 @@ import {
 	type UniversityShowcase,
 } from "../../projects/university-showcases";
 import { workCompanies, workShowcases } from "../../projects/work-showcases";
+
+export type CssdaCatalogGroup = ProjectCatalogGroup | "graduate";
 
 export type CssdaProjectItem = {
 	key: string;
@@ -34,12 +41,64 @@ export type CssdaProjectItem = {
 	pull?: string;
 	helmetImages?: MakeImage[];
 	diyItems?: MakeDiyItem[];
-	kind: "showcase" | "company" | "helmet" | "diy";
-	group: ProjectCatalogGroup;
+	graduateEntry?: GraduateEntry;
+	kind: "showcase" | "company" | "helmet" | "diy" | "graduate";
+	group: CssdaCatalogGroup;
 	starred: boolean;
 	badges: readonly [string, string, string];
 	tagLabel: string;
 };
+
+export const GRADUATE_CATEGORY_META: Record<
+	GraduateCategory,
+	{
+		en: string;
+		zh: string;
+		tabEn: string;
+		tabZh: string;
+		tagEn: string;
+		tagZh: string;
+	}
+> = {
+	competition: {
+		en: "Graduate · Competition",
+		zh: "研途 · 比赛",
+		tabEn: "COMPETITIONS",
+		tabZh: "比赛",
+		tagEn: "COMPETITION",
+		tagZh: "竞赛",
+	},
+	talk: {
+		en: "Graduate · Talk",
+		zh: "研途 · 讲解",
+		tabEn: "TALKS",
+		tabZh: "课程讲解",
+		tagEn: "LECTURE",
+		tagZh: "课程讲解",
+	},
+	research: {
+		en: "Graduate · Research",
+		zh: "研途 · 科研",
+		tabEn: "RESEARCH",
+		tabZh: "科研实验",
+		tagEn: "RESEARCH",
+		tagZh: "科研实验",
+	},
+	milestone: {
+		en: "Graduate · Log",
+		zh: "研途 · 纪事",
+		tabEn: "MILESTONES",
+		tabZh: "阶段纪事",
+		tagEn: "MILESTONE",
+		tagZh: "阶段节点",
+	},
+};
+
+const GRADUATE_ENTRIES: GraduateEntry[] = Array.isArray(graduateLogRaw)
+	? [...(graduateLogRaw as unknown as GraduateEntry[])].sort(
+			(a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id),
+		)
+	: [];
 
 const PROJECT_META: Record<
 	string,
@@ -273,6 +332,45 @@ export function matchesProjectQuery(
 		return tokens.some((tok) => haystack.includes(tok));
 	}
 	return false;
+}
+
+export function buildGraduateCatalog(locale: Locale = "en"): CssdaProjectItem[] {
+	return GRADUATE_ENTRIES.map((g) => {
+		const catMeta =
+			GRADUATE_CATEGORY_META[g.category] ?? GRADUATE_CATEGORY_META.milestone;
+		return {
+			key: g.id,
+			id: g.id,
+			label: locale === "zh" ? g.titleZh || g.title : g.title,
+			searchAliases: [
+				g.title,
+				g.titleZh,
+				g.subtitle ?? "",
+				g.subtitleZh ?? "",
+				g.location ?? "",
+				g.locationZh ?? "",
+				g.date,
+				g.category,
+				catMeta.en,
+				catMeta.zh,
+				"graduate 研途 研究生",
+			].join(" "),
+			section: `${g.date} · ${locale === "zh" ? catMeta.zh : catMeta.en}`,
+			imageSrc: g.cover.src,
+			imageAlt: locale === "zh" ? g.cover.altZh || g.cover.alt : g.cover.alt,
+			subtitle: locale === "zh" ? g.subtitleZh || g.subtitle : g.subtitle,
+			summary:
+				locale === "zh"
+					? g.storyZh[0] || g.story[0]
+					: g.story[0] || g.storyZh[0],
+			graduateEntry: g,
+			kind: "graduate" as const,
+			group: "graduate" as const,
+			starred: Boolean(g.starred),
+			badges: g.badges,
+			tagLabel: locale === "zh" ? catMeta.tagZh : catMeta.tagEn,
+		};
+	});
 }
 
 export function buildCssdaCatalog(

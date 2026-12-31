@@ -1,0 +1,750 @@
+[
+  {
+    "id": "grad-2026-12-uav-satcom-semantic-descent",
+    "date": "2026-12-31",
+    "category": "research",
+    "title": "UAV Rooftop Flight & Subsystem Debugging",
+    "titleZh": "无人机天台外场联调 · 卫通与语义自主下降",
+    "subtitle": "Field integration of satellite communication, visual height estimation, barometric altitude hold, and semantic-vision autonomous descent",
+    "subtitleZh": "围绕卫星通信、目视测高、气压定高与摄像头语义判断自主下降开展的天台实机联调与试飞",
+    "badges": [
+      "GRAD",
+      "UAV",
+      "SATCOM"
+    ],
+    "starred": true,
+    "cover": {
+      "src": "/experience/graduate/grad-2026-12-uav-satcom-semantic-descent/cover.webp",
+      "alt": "Custom carbon-fiber quadcopter hovering steadily above the open rooftop test pad during flight verification",
+      "altZh": "碳纤维四旋翼无人机在开阔天台试飞场上空稳定悬停，开展实机飞行调试",
+      "caption": "Hovering over the rooftop test deck during altitude-hold and autonomous descent verification",
+      "captionZh": "天台试飞场实机升空悬停，验证定高与自主下降控制",
+      "width": 1600,
+      "height": 1200
+    },
+    "story": [
+      "Carried out outdoor rooftop bench integration and live flight debugging on our custom carbon-fiber quadcopter platform.",
+      "Moved step-by-step from ground link verification — pairing dual ground-station laptops with satellite communication antennas — to rotor spin-up and airborne flight tests validating four core subsystems: satellite communication, visual altitude estimation, barometric altitude hold, and camera-driven semantic judgment for autonomous descent."
+    ],
+    "storyZh": [
+      "在开阔天台完成了自研碳纤维四旋翼无人机的地面联调与外场实飞测试。",
+      "从地面双笔记本监测站、卫星通信天线链路联调起步，逐步推进到整机展臂起转与升空悬停，完整验证了卫星通信、目视测高、气压定高以及基于机载摄像头语义判断的自主下降等核心功能。"
+    ],
+    "highlights": [
+      "Satellite communication link debugging with outdoor ground-station laptops and rooftop terminal antennas",
+      "Altitude sensing and stabilization combining visual height estimation with barometric altitude hold",
+      "Onboard camera semantic scene judgment driving autonomous descent verification in open-air flight"
+    ],
+    "highlightsZh": [
+      "卫星通信链路联调：天台空旷环境下完成双地面站笔记本与卫星天线收发测试",
+      "多源测高与定高：结合目视测高与气压定高，校验不同飞行高度下的稳定性",
+      "视觉语义自主下降：依托机载摄像头语义判断落地条件，实机验证自主下降流程"
+    ],
+    "gallery": [
+      {
+        "src": "/experience/graduate/grad-2026-12-uav-satcom-semantic-descent/01.webp",
+        "alt": "Folded quadcopter airframe connected to a satellite antenna alongside dual ground-station laptops on a rooftop parapet",
+        "altZh": "天台矮墙旁展开地面站双笔记本与卫星通信天线，对折叠状态无人机进行通电联调",
+        "caption": "Satellite communication antenna & avionics link check on the rooftop",
+        "captionZh": "卫星通信天线与机载飞控链路地面联调",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/experience/graduate/grad-2026-12-uav-satcom-semantic-descent/02.webp",
+        "alt": "Rooftop field bench showing dual laptops, high-capacity LiPo battery pack, coiled antenna cables, and quadcopter frame",
+        "altZh": "天台外场调试工位：双地面站电脑、大容量航模电池、天线馈线与待测无人机",
+        "caption": "Outdoor dual-laptop telemetry and power setup under clear sky",
+        "captionZh": "双地面站遥测与供电联调现场",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/experience/graduate/grad-2026-12-uav-satcom-semantic-descent/03.webp",
+        "alt": "Unfolded quadcopter with spinning propellers and underslung compute/vision payload preparing to lift off on the rooftop deck",
+        "altZh": "四旋翼展开机臂并在天台空地起转螺旋桨，机腹搭载计算与视觉模块准备升空",
+        "caption": "Propellers spinning up before takeoff and semantic descent testing",
+        "captionZh": "起飞前螺旋桨起转与机载视觉模块自检",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "id": "grad-2026-12-scau-annual",
+    "date": "2026-12-18",
+    "category": "milestone",
+    "title": "SCAU Annual Gathering",
+    "titleZh": "华农年终年会",
+    "subtitle": "Year-end gathering and stage chorus at South China Agricultural University",
+    "subtitleZh": "前往华南农业大学参加年会，与伙伴们一同登台合唱",
+    "location": "SCAU · Guangzhou",
+    "locationZh": "广州 · 华南农业大学",
+    "badges": [
+      "GRAD",
+      "SCAU",
+      "EVENT"
+    ],
+    "cover": {
+      "src": "/experience/graduate/grad-2026-12-scau-annual/cover.webp",
+      "alt": "Group singing together on stage with microphones and glow sticks in front of a terraced rice field backdrop at SCAU annual gathering",
+      "altZh": "华农年会舞台上，大家手持麦克风与荧光棒在稻田梯田背景前合唱",
+      "caption": "Stage chorus against the terraced-field backdrop at SCAU",
+      "captionZh": "华农年会现场，在梯田稻浪大屏前登台合唱",
+      "width": 1600,
+      "height": 1200
+    },
+    "story": [
+      "Visited South China Agricultural University (SCAU) on December 18 for the year-end annual gathering.",
+      "Stepped onto the auditorium stage with friends and peers for a group chorus — a warm, relaxed pause outside the lab and workbench to celebrate the year together."
+    ],
+    "storyZh": [
+      "12 月 18 日前往华南农业大学参加年终年会。",
+      "和伙伴们一起拿着麦克风与荧光棒登上报告厅舞台合唱——在实验室与工作台之外，用一场轻松热闹的年末相聚为这一年留下一段鲜活记忆。"
+    ],
+    "gallery": [
+      {
+        "src": "/experience/graduate/grad-2026-12-scau-annual/01.webp",
+        "alt": "Stage performance moment with golden wheat backdrop at SCAU annual gathering",
+        "altZh": "金色麦穗大屏前的年会舞台合唱瞬间",
+        "caption": "Another stage moment under the warm auditorium lights",
+        "captionZh": "金色麦穗背景下的舞台互动瞬间",
+        "width": 1600,
+        "height": 1200
+      }
+    ]
+  },
+  {
+    "id": "grad-2026-12-cityu-macau-hengqin-exchange",
+    "date": "2026-12-13",
+    "category": "research",
+    "title": "CityU of Macau (Hengqin) · Biomedical Measurement Exchange",
+    "titleZh": "澳城大高等研究院交流 · 女性乳房测量方案探讨",
+    "subtitle": "Cross-campus technical discussion with my roommate's advisor at City University of Macau Advanced Research Institute (Hengqin)",
+    "subtitleZh": "前往横琴粤澳深度合作区澳城大高等研究院，与舍友导师围绕女性乳房测量方案开展技术交流",
+    "location": "Hengqin · CityU of Macau ARI",
+    "locationZh": "横琴 · 澳城大高等研究院",
+    "badges": [
+      "GRAD",
+      "CITYU",
+      "BIOMED"
+    ],
+    "cover": {
+      "src": "/experience/graduate/grad-2026-12-cityu-macau-hengqin-exchange/cover.webp",
+      "alt": "Lobby wall of City University of Macau Advanced Research Institute in Hengqin",
+      "altZh": "横琴粤澳深度合作区澳城大高等研究院大厅形象墙",
+      "caption": "Lobby of City University of Macau Advanced Research Institute (Hengqin)",
+      "captionZh": "横琴粤澳深度合作区澳城大高等研究院大厅",
+      "width": 1600,
+      "height": 1200
+    },
+    "story": [
+      "Visited the City University of Macau Advanced Research Institute (Hengqin) to meet with my roommate's advisor for an interdisciplinary technical exchange.",
+      "The discussion focused on female breast measurement methodologies — comparing sensing approaches, measurement accuracy, ergonomics, and practical engineering feasibility from a hardware and perception perspective."
+    ],
+    "storyZh": [
+      "前往横琴粤澳深度合作区澳门城市大学高等研究院，与舍友的导师进行了一场跨方向科研交流。",
+      "本次沟通聚焦女性乳房测量方案，从传感采集方式、测量精度与人因贴合度等工程落地维度交换了思路与可行性建议。"
+    ],
+    "highlights": [
+      "Cross-university research exchange at City University of Macau Advanced Research Institute (Hengqin)",
+      "Technical discussion on engineering approaches and feasibility for female breast measurement"
+    ],
+    "highlightsZh": [
+      "实地走访横琴粤澳深度合作区澳城大高等研究院开展跨校科研交流",
+      "与舍友导师围绕女性乳房测量方案的技术路线与工程可行性进行深入探讨"
+    ],
+    "gallery": [
+      {
+        "src": "/experience/graduate/grad-2026-12-cityu-macau-hengqin-exchange/01.webp",
+        "alt": "Interior welcome wall and research laboratory directory at City University of Macau Advanced Research Institute (Hengqin)",
+        "altZh": "澳城大高等研究院内部形象墙与各研究中心楼层指引牌",
+        "caption": "Research center entrance wall and lab directory at the Hengqin institute",
+        "captionZh": "研究院内部形象墙与实验室指引区",
+        "width": 1600,
+        "height": 1200
+      }
+    ]
+  },
+  {
+    "id": "grad-2026-12-vertiport-pitch-competition",
+    "date": "2026-12-11",
+    "category": "competition",
+    "title": "Smart Vertiport Protection Platform · Competition Pitch",
+    "titleZh": "智能起降防护平台 · 横琴比赛现场路演",
+    "subtitle": "On-stage competition defense presenting our active-sensing, reconfigurable UAV takeoff & landing protection platform in Hengqin",
+    "subtitleZh": "12 月 11 日在横琴比赛现场登台路演，展示面向中大型无人机强风外溢与气动降噪的智能起降防护平台方案",
+    "location": "Hengqin",
+    "locationZh": "横琴",
+    "badges": [
+      "GRAD",
+      "COMP",
+      "EVTOL"
+    ],
+    "starred": true,
+    "cover": {
+      "src": "/experience/graduate/grad-2026-12-vertiport-pitch-competition/cover.webp",
+      "alt": "Wide view of the competition hall in Hengqin showing Jason in a dark suit pitching the vertiport protection platform on stage before judges and attendees",
+      "altZh": "横琴比赛报告厅全景，身着正装在舞台大屏前向评委与观众进行智能起降防护平台路演",
+      "caption": "Live competition pitch in Hengqin before the judging panel and audience",
+      "captionZh": "横琴比赛现场全景路演——面向评委与观众进行项目汇报",
+      "width": 1280,
+      "height": 853
+    },
+    "story": [
+      "Stepped onto the competition stage in Hengqin on December 11 to present our team's Adaptive Intelligent Takeoff & Landing Protection Platform for medium-to-large UAVs and vertical-flight aircraft.",
+      "The pitch walked judges through the full chain from low-altitude industry scale and domestic/FAA vertiport standards (CAAC draft technical specs & FAA AC 150/5390-4) to our core hardware prototype: a fixed central load-bearing deck paired with reconfigurable peripheral deflector units, boundary anemometer/pressure sensing, and microphone-array monitoring for active downwash diversion and aerodynamic noise reduction."
+    ],
+    "storyZh": [
+      "12 月 11 日，身着正装站上横琴比赛路演舞台，面向评委与观众完整汇报了团队的「智能起降防护平台」项目。",
+      "汇报从低空无人机行业规模与国内外起降场标准现状（中国民航局起降场地技术要求征求意见稿与 FAA 150/5390-4 草案）切入，重点展示了「中央固定承载区 + 周边可重构导流区」的整机原型方案，结合边界风速风压测量与麦克风阵列噪声监测，实现按实际工况实时调节下洗流导流与气动降噪。"
+    ],
+    "highlights": [
+      "Presented the reconfigurable vertiport protection prototype addressing downwash outflow, aerodynamic noise suppression, and multi-aircraft adaptation",
+      "Benchmarked domestic CAAC draft vertiport standards alongside FAA 150/5390-4 vertical flight infrastructure guidelines",
+      "Advised by Academician Lan Yubin, IEEE Fellow Zeng Jianfeng, and Prof. Han Zitian (MUST)"
+    ],
+    "highlightsZh": [
+      "核心原型路演：中央固定承载 + 周边可变构型导流单元，协同解决强风外溢、气动降噪与多机适配问题",
+      "国内外标准对标：系统梳理中国民航局起降场地技术要求征求意见稿与 FAA 垂直起降场设计草案",
+      "汇聚兰玉彬院士、曾剑锋主席（IEEE Fellow）与韩子天教授组成的跨学科指导团队"
+    ],
+    "gallery": [
+      {
+        "src": "/experience/graduate/grad-2026-12-vertiport-pitch-competition/01.webp",
+        "alt": "On stage explaining the overall architecture and 3D hardware prototype of the reconfigurable takeoff and landing protection platform",
+        "altZh": "舞台上讲解「整体方案与产品原型」页，展示固定承载区、可重构导流区与声风传感协同控制",
+        "caption": "Presenting the core architecture and 3D prototype (downwash diversion, noise suppression & adaptive geometry)",
+        "captionZh": "核心方案讲解：整体架构、风声监测指标与可重构起降防护平台原型",
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "src": "/experience/graduate/grad-2026-12-vertiport-pitch-competition/02.webp",
+        "alt": "Explaining domestic CAAC draft vertiport standards and FAA Draft AC 150/5390-4 vertical flight infrastructure design",
+        "altZh": "讲解国内外起降防护研究现状，对比中国民航局征求意见稿与 FAA 150/5390-4 草案",
+        "caption": "Domestic vs. international vertiport standards benchmark (CAAC & FAA 150/5390-4)",
+        "captionZh": "国内外起降防护标准现状对标（CAAC 与 FAA 150/5390-4）",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/experience/graduate/grad-2026-12-vertiport-pitch-competition/03.webp",
+        "alt": "Presenting UAV industry scale statistics and real-world island logistics and manned eVTOL sightseeing applications",
+        "altZh": "介绍无人机行业规模与珠海万山海岛运输、合肥骆岗载人 eVTOL 等典型应用场景",
+        "caption": "Low-altitude industry scale and typical application scenarios",
+        "captionZh": "无人机行业规模与典型低空应用场景剖析",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/experience/graduate/grad-2026-12-vertiport-pitch-competition/04.webp",
+        "alt": "Introducing the multidisciplinary advisory team featuring Academician Lan Yubin, IEEE Fellow Zeng Jianfeng, and Prof. Han Zitian",
+        "altZh": "介绍项目指导团队：兰玉彬院士、曾剑锋主席（IEEE Fellow）与韩子天教授",
+        "caption": "Introducing the advisory team during the competition defense",
+        "captionZh": "项目指导团队介绍环节",
+        "width": 1440,
+        "height": 810
+      }
+    ]
+  },
+  {
+    "id": "grad-2026-11-kaoyip-python-class",
+    "date": "2026-11-16",
+    "category": "talk",
+    "title": "Python Coding Class at Kao Yip Primary School",
+    "titleZh": "教业小学 Python 编程课堂授课",
+    "subtitle": "Teaching Python tuples, loops, and class-average exercises to primary-school students in the computer lab",
+    "subtitleZh": "走进澳门教业小学计算机教室，带小学生上手体验 Python 元组解包、循环遍历与算班平均实战练习",
+    "location": "Macao · Kao Yip Primary School",
+    "locationZh": "澳门 · 教业小学",
+    "badges": [
+      "GRAD",
+      "PYTHON",
+      "TEACH"
+    ],
+    "starred": true,
+    "cover": {
+      "src": "/experience/graduate/grad-2026-11-kaoyip-python-class/cover.webp",
+      "alt": "Primary-school students seated at desktop computers during a Python coding lesson at Kao Yip Primary School",
+      "altZh": "澳门教业小学机房里同学们正在专注上 Python 编程课，黑板写着签到提示、大屏展示“练习一：算班平均”",
+      "caption": "Python class in session — Exercise 1: calculating the class average",
+      "captionZh": "Python 机房课堂现场——大屏正进行「练习一：算班平均」实战讲解",
+      "width": 1600,
+      "height": 1200
+    },
+    "story": [
+      "Visited Kao Yip Primary School in Macao on November 16 to teach a hands-on Python programming lesson in the computer lab.",
+      "Starting from an empty computer lab before class to a room buzzing with typing keyboards, the kids worked through tuple unpacking, lists of name-score pairs, for-loops, and a live 'calculate the class average' exercise — even holding up tablets to snap photos of the code examples on the screen."
+    ],
+    "storyZh": [
+      "11 月 16 日走进澳门教业小学计算机教室，为小学生们上了一堂生动有趣的 Python 编程课。",
+      "从课前安静整洁的机房，到开课后满屋噼里啪啦的敲键盘声，小朋友们一路跟着写下元组解包、姓名与成绩列表、for 循环遍历和「算班平均」课堂练习——还有同学高高举起平板拍下屏幕上的代码笔记，成就感满满。"
+    ],
+    "highlights": [
+      "Guided primary-school students through hands-on Python fundamentals: tuple unpacking, list-of-tuples data structures, and for-loops",
+      "Walked through Exercise 1 ('Calculate the Class Average') live in the computer lab with immediate code execution feedback"
+    ],
+    "highlightsZh": [
+      "结合机房上机实操，带小学生逐步掌握元组解包（x, y = point）、成绩列表与 for 循环遍历",
+      "现场演练「练习一：算班平均」，看着大家把自己的程序跑出结果、认真拍下课堂代码笔记"
+    ],
+    "gallery": [
+      {
+        "src": "/experience/graduate/grad-2026-11-kaoyip-python-class/01.webp",
+        "alt": "Empty computer lab with rows of Dell monitors ready before the Python lesson",
+        "altZh": "开课前安静整齐的计算机教室，一排排电脑已就绪",
+        "caption": "Computer lab ready before students arrived",
+        "captionZh": "课前准备就绪的教业小学机房",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/experience/graduate/grad-2026-11-kaoyip-python-class/02.webp",
+        "alt": "A young student typing Python tuple unpacking and name-score pair code at a desktop workstation",
+        "altZh": "一位男生正专注在编辑器里敲写 Python 元组解包与 pairs 列表代码",
+        "caption": "Practicing tuple unpacking and name-score pairs in Python",
+        "captionZh": "专注敲写元组解包与成绩对代码的同学",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/experience/graduate/grad-2026-11-kaoyip-python-class/03.webp",
+        "alt": "A student running a Python for-loop over score pairs and viewing the printed results in the console",
+        "altZh": "一位女生运行 for 循环遍历成绩列表，控制台成功输出运行结果",
+        "caption": "Running a for-loop and checking the printed output",
+        "captionZh": "成功跑通 for 循环并在控制台看到输出结果",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/experience/graduate/grad-2026-11-kaoyip-python-class/04.webp",
+        "alt": "A student holding up a tablet to photograph the Python code example on the classroom screen",
+        "altZh": "课堂上有同学高举平板认真拍下屏幕上的 Python 代码示例",
+        "caption": "Capturing code notes with a tablet during class",
+        "captionZh": "举起平板认真拍下课堂代码示例的瞬间",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "id": "grad-2026-12-hengqin-vertiport-study",
+    "date": "2026-11",
+    "category": "research",
+    "title": "Hengqin Vertiport & Full-Space Unmanned Base Study",
+    "titleZh": "横琴深合创发调研 · 全空间无人体系与起降平台",
+    "subtitle": "Site visit and symposium at Hengqin's Full-Space Intelligent Unmanned Systems Demonstration Base inspecting eVTOL/UAV vertiports",
+    "subtitleZh": "赴横琴深合创发及「全空间智能无人体系示范基地暨应用场景联合创新中心」开展起降平台实地调研与座谈",
+    "location": "Hengqin · No. 1199 Huandao N. Rd",
+    "locationZh": "横琴 · 全空间智能无人体系示范基地",
+    "badges": [
+      "GRAD",
+      "HENGQIN",
+      "EVTOL"
+    ],
+    "cover": {
+      "src": "/experience/graduate/grad-2026-12-hengqin-vertiport-study/cover.webp",
+      "alt": "Field briefing beside the fenced vertiport pad and orange-and-white aviation windsock under blue skies in Hengqin",
+      "altZh": "蓝天白云下，在挂有航空风向袋的横琴起降场边听取横琴深合创发负责人现场讲解",
+      "caption": "On-site briefing beside the vertiport apron and windsock in Hengqin",
+      "captionZh": "横琴起降坪与航空风向袋前的现场讲解",
+      "width": 1600,
+      "height": 1200
+    },
+    "story": [
+      "Visited Hengqin Shenhe Chuangfa and the Full-Space Intelligent Unmanned Systems Demonstration Base & Application Scenarios Joint Innovation Center (No. 1199 Huandao North Road, Hengqin) to conduct a field study on low-altitude takeoff and landing platforms.",
+      "Combined a conference-room symposium with a close-up walk across the outdoor vertiport apron and site planning displays — studying how eVTOL pads, helicopter pads, UAV training zones, CAAC certification training, autonomous ground vehicles, and emergency aviation rescue hubs are integrated into a single operational base."
+    ],
+    "storyZh": [
+      "赴横琴深合创发公司及位于横琴环岛北路 1199 号的「全空间智能无人体系示范基地暨应用场景联合创新中心」，开展低空起降平台专题调研。",
+      "通过室内座谈交流与户外实地踏勘相结合，深入考察了基地规划蓝图与实建起降坪——涵盖 eVTOL 起降场、直升机起降场、无人机培训场、CAAC 认证培训中心、无人车运营中心以及全空间无人体系联合研发共创布局。"
+    ],
+    "highlights": [
+      "Roundtable exchange with Hengqin Shenhe Chuangfa on vertiport construction, airspace workflows, and operational standards",
+      "Walked the live outdoor takeoff/landing apron and reviewed the base master plan covering eVTOL, helicopter, UAV, and UGV operations"
+    ],
+    "highlightsZh": [
+      "与横琴深合创发团队展开室内座谈，围绕低空起降平台建设与运营机制深入交流",
+      "实地踏勘户外起降坪与风向标配套设施，系统了解 eVTOL/直升机/无人机/无人车全空间一体化规划"
+    ],
+    "gallery": [
+      {
+        "src": "/experience/graduate/grad-2026-12-hengqin-vertiport-study/01.webp",
+        "alt": "Walking directly onto the painted circular eVTOL and helicopter landing pad during the Hengqin field inspection",
+        "altZh": "步入宽阔的环形起降坪实地考察标线与净空条件",
+        "caption": "Inspecting the circular takeoff and landing pad markings up close",
+        "captionZh": "步入起降坪实地考察标线与周边净空",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/experience/graduate/grad-2026-12-hengqin-vertiport-study/02.webp",
+        "alt": "Master-plan site layout board showing the UAV training field, eVTOL vertiport, helipad, CAAC training center, and UGV center",
+        "altZh": "基地整体规划展板：包含无人机培训场、eVTOL与直升机起降场、CAAC认证培训中心及无人车运营中心",
+        "caption": "Master-plan layout of the Full-Space Intelligent Unmanned Systems Demonstration Base",
+        "captionZh": "全空间智能无人体系示范基地规划全景图",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/experience/graduate/grad-2026-12-hengqin-vertiport-study/03.webp",
+        "alt": "Indoor roundtable discussion in the conference room with Hengqin Shenhe Chuangfa representatives and our research team",
+        "altZh": "会议室内与横琴深合创发负责人及研究团队围绕低空起降平台展开座谈交流",
+        "caption": "Conference-room symposium with Hengqin Shenhe Chuangfa",
+        "captionZh": "会议室专题座谈与方案交流",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/experience/graduate/grad-2026-12-hengqin-vertiport-study/04.webp",
+        "alt": "Outdoor briefing outside the base building listening to operational details of the vertiport site",
+        "altZh": "基地建筑门前户外交流，听取起降平台运营与日常调度介绍",
+        "caption": "Outdoor wrap-up briefing at the demonstration base entrance",
+        "captionZh": "基地门前户外讲解与交流",
+        "width": 1600,
+        "height": 1200
+      }
+    ]
+  },
+  {
+    "id": "grad-2026-12-uav-web-rc-lecture",
+    "date": "2026-11",
+    "category": "talk",
+    "title": "Micro UAV Web-RC Classroom Lecture",
+    "titleZh": "微型无人机网页遥控器课堂讲解",
+    "subtitle": "Live classroom demo of a palm-sized quadcopter and browser-based telemetry & flight controller",
+    "subtitleZh": "手持掌上微型无人机登台授课，现场演示网页端遥控器与实时遥测控制",
+    "badges": [
+      "GRAD",
+      "TALK",
+      "UAV"
+    ],
+    "cover": {
+      "src": "/experience/graduate/grad-2026-12-uav-web-rc-lecture/cover.webp",
+      "alt": "Presenting a palm-sized micro quadcopter in front of the classroom screen displaying the browser-based UAV Web RC controller",
+      "altZh": "教室讲台上，一手托起掌上微型四旋翼无人机、一手持麦，结合大屏演示网页端无人机遥控器",
+      "caption": "Live demonstration of the micro quadcopter alongside its 192.168.4.1:8080 Web RC interface",
+      "captionZh": "讲台现场实机演示微型四旋翼与网页遥控界面（解锁、模式切换、双摇杆与命令行终端）",
+      "width": 1600,
+      "height": 1200
+    },
+    "story": [
+      "Stepped onto the classroom podium to teach and demonstrate a palm-sized micro quadcopter paired with a local browser-based RC controller.",
+      "Walked through the real-time telemetry and control workflow on the big screen — covering Wi-Fi AP connection, dual virtual joysticks (throttle/yaw and pitch/roll), motor arming/disarming, emergency stop, attitude stabilization mode, and the built-in Web RC command console."
+    ],
+    "storyZh": [
+      "走上讲台完成了一次微型无人机课堂讲解，一手托着掌上四旋翼真机，一手对照教室大屏展开实机演示。",
+      "围绕「欣薇无人机网页遥控器」（曙光无人机开源项目）的局域网控制链路展开拆解，现场讲解自稳飞行模式、双虚拟摇杆（油门/偏航、俯仰/横滚）、电机解锁/上锁与急停安全机制、电池电压与延迟/丢包率实时遥测，以及底部命令行调试终端。"
+    ],
+    "highlights": [
+      "Hands-on hardware walkthrough holding the palm-sized micro quadcopter in front of the live Web RC dashboard",
+      "Demonstrated browser-based control (192.168.4.1:8080) with live voltage, latency, packet-loss telemetry, and CLI commands (ps/imu/rc/arm/disarm)"
+    ],
+    "highlightsZh": [
+      "真机 + 大屏联动授课：现场展示微型四旋翼机身结构与网页遥控界面的实时状态反馈",
+      "串联无线局域网接入（192.168.4.1:8080）、电机解锁安全保护、自稳遥控与 CLI 调试命令（ps/imu/rc/arm/disarm）"
+    ]
+  },
+  {
+    "id": "grad-2026-10-china-mobile-shunde-uav",
+    "date": "2026-10",
+    "category": "research",
+    "title": "China Mobile Foshan · Low-Altitude Economy & Shunde Blood Delivery Study",
+    "titleZh": "佛山移动调研 · 低空经济与顺德血液运输",
+    "subtitle": "MUST delegation visiting China Mobile Foshan AI Digital Intelligence Hall to study low-altitude medical blood delivery, route-planning platforms, Counter-UAS sand tables, and embodied robotics",
+    "subtitleZh": "随澳科大师生代表赴佛山移动 AI 数智化体验馆，调研顺德无人机血液运输、低空智联沙盘、航线规划平台与轮足机器狗演示",
+    "location": "Foshan · China Mobile AI Hall",
+    "locationZh": "佛山 · 佛山移动 AI 数智化体验馆",
+    "badges": [
+      "GRAD",
+      "FIELD",
+      "LAE"
+    ],
+    "cover": {
+      "src": "/experience/graduate/grad-2026-10-china-mobile-shunde-uav/cover.webp",
+      "alt": "MUST delegation posing inside China Mobile Foshan AI Digital Intelligence Hall during a field visit on low-altitude economy and Shunde UAV blood delivery",
+      "altZh": "澳门科技大学师生代表在佛山移动 AI 数智化体验馆大厅合影留念",
+      "caption": "Field visit to China Mobile Foshan AI Digital Intelligence Hall with the MUST team",
+      "captionZh": "佛山移动 AI 数智化体验馆调研现场全景留影",
+      "width": 1600,
+      "height": 1200
+    },
+    "story": [
+      "Visited China Mobile Foshan AI Digital Intelligence Hall and the Foshan Low-Altitude Economy Development Association in October 2026 as part of the Macau University of Science and Technology (MUST) delegation.",
+      "The field study centered on practical low-altitude economy deployment — examining Shunde's UAV medical blood delivery workflow, touring the integrated space-air-ground low-altitude sand table and Counter-UAS ('multi-dimensional signal sensing') display, inspecting the Foshan Low-Altitude AI Intelligent Service Management System's live route-planning console, and trying out a teleoperated wheeled quadruped robot equipped with a firefighting payload."
+    ],
+    "storyZh": [
+      "2026 年 10 月，随澳门科技大学师生代表一行前往中国移动（佛山）AI 数智化体验馆及佛山市低空经济发展协会开展实地调研。",
+      "本次走访聚焦低空经济的一线应用落地：除深入调研顺德无人机血液运输场景与通感网络支撑外，还参观了融合北斗/5G-A/黑飞反制的「低空沙盘」、体验了「佛山市低空 AI 智能服务管理系统」的航线规划与三维调度界面，并在展厅现场上手操控了搭载灭火载荷的轮足机器狗。"
+    ],
+    "highlights": [
+      "Investigated Shunde UAV medical blood delivery workflows and telecom-backed low-altitude communication infrastructure",
+      "Explored the air-ground-space Low-Altitude Sand Table, Counter-UAS signal-sensing showcase, and Foshan Low-Altitude Economy Development Association overview",
+      "Inspected the Foshan Low-Altitude AI Intelligent Service Management System (live satellite map route planning & 3D corridor editing) and teleoperated a wheeled quadruped firefighting robot"
+    ],
+    "highlightsZh": [
+      "聚焦低空经济通信支撑与顺德无人机血液运输的真实医疗应急配送场景",
+      "参观天地一体「低空沙盘」、广东移动多维信号感知黑飞反制展板与佛山市低空经济发展协会介绍",
+      "近距离观摩「佛山市低空 AI 智能服务管理系统」手绘航线规划平台，并上手操作搭载灭火装置的轮足机器狗"
+    ],
+    "gallery": [
+      {
+        "src": "/experience/graduate/grad-2026-10-china-mobile-shunde-uav/01.webp",
+        "alt": "Close-up group photo in front of the welcome screen for MUST teachers and students at China Mobile Foshan",
+        "altZh": "在“欢迎澳门科技大学师生代表莅临佛山移动AI数智化体验馆”大屏前近景合影",
+        "caption": "Group photo in front of the welcome screen at China Mobile Foshan",
+        "captionZh": "欢迎大屏前近景留念",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/experience/graduate/grad-2026-10-china-mobile-shunde-uav/02.webp",
+        "alt": "Team members gathered beside the illuminated low-altitude sand table discussing space-air-ground UAV links",
+        "altZh": "团队成员围在低空沙盘前交流天地一体无人机通信与空域调度架构",
+        "caption": "Discussing the space-air-ground architecture around the Low-Altitude Sand Table",
+        "captionZh": "围观低空沙盘，交流空天地一体低空智联方案",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/experience/graduate/grad-2026-10-china-mobile-shunde-uav/03.webp",
+        "alt": "Low-altitude economy sand table featuring optical telemetry links, suspended UAV, and China Mobile Counter-UAS signal-sensing poster",
+        "altZh": "低空沙盘近景，展示北斗/飞控/图传链路、悬吊无人机与广东移动多维信号感知黑飞反制展板",
+        "caption": "Low-Altitude Sand Table & Counter-UAS multi-dimensional signal sensing showcase",
+        "captionZh": "低空沙盘与多维信号感知黑飞反制展示区",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/experience/graduate/grad-2026-10-china-mobile-shunde-uav/04.webp",
+        "alt": "Large display showing the Foshan Low-Altitude AI Intelligent Service Management System with live satellite map route planning",
+        "altZh": "大屏展示「佛山市低空AI智能服务管理系统」卫星图手绘航线与飞行参数规划界面",
+        "caption": "Foshan Low-Altitude AI Intelligent Service Management System — live route planning console",
+        "captionZh": "佛山市低空 AI 智能服务管理系统 · 卫星图航线规划演示",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/experience/graduate/grad-2026-10-china-mobile-shunde-uav/05.webp",
+        "alt": "Information board introducing the Foshan Low-Altitude Economy Development Association, founding members, and service scope",
+        "altZh": "佛山市低空经济发展协会介绍展板，列出成立背景、发起单位与服务范围",
+        "caption": "Foshan Low-Altitude Economy Development Association overview board",
+        "captionZh": "佛山市低空经济发展协会介绍展板",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/experience/graduate/grad-2026-10-china-mobile-shunde-uav/06.webp",
+        "alt": "Teleoperating a wheeled quadruped robot carrying a red firefighting extinguisher payload inside the exhibition room",
+        "altZh": "在展厅内手持带屏遥控器操控搭载红色灭火载荷的轮足机器狗",
+        "caption": "Hands-on teleoperation of a wheeled quadruped firefighting robot dog",
+        "captionZh": "现场操控搭载灭火载荷的轮足机器狗",
+        "width": 1600,
+        "height": 1200
+      }
+    ]
+  },
+  {
+    "id": "grad-2026-10-prof-lan-macao",
+    "date": "2026-10",
+    "category": "milestone",
+    "title": "Meeting Prof. Lan in Macao",
+    "titleZh": "与兰老师结缘 · 澳门低空论坛之行",
+    "subtitle": "Volunteering at the 2nd International Symposium on Low-Altitude Economy Standards and spending memorable days across MUST and Macao with Prof. Lan",
+    "subtitleZh": "相识于第二届国际低空经济标准研讨会暨 IEEE CTSoc 论坛，同行澳科大交流与澳门寻访",
+    "location": "Macao · Macao Science Center & MUST",
+    "locationZh": "澳门 · 澳门科学馆 & 澳门科技大学",
+    "badges": [
+      "GRAD",
+      "MACAO",
+      "IEEE"
+    ],
+    "starred": true,
+    "cover": {
+      "src": "/experience/graduate/grad-2026-10-prof-lan-macao/cover.webp",
+      "alt": "Group photo with Prof. Lan in front of the Second International Symposium on Low-Altitude Economy Standards and IEEE CTSoc Forum backdrop in Macao",
+      "altZh": "在第二届国际低空经济标准研讨会暨 IEEE CTSoc 低空经济国际标准论坛背板前与兰老师合影留念",
+      "caption": "2nd International Symposium on Low-Altitude Economy Standards & IEEE CTSoc Forum, Macao Science Center",
+      "captionZh": "澳门科学馆 · 第二届国际低空经济标准研讨会暨 IEEE CTSoc 低空经济国际标准论坛留念",
+      "width": 1600,
+      "height": 1066
+    },
+    "story": [
+      "October 2026 in Macao marked the beginning of a cherished mentorship and bond with Prof. Lan.",
+      "Serving as a volunteer at the Second International Symposium on Low-Altitude Economy Standards and IEEE CTSoc International Standards Forum, our small group accompanied Prof. Lan across the forum at Macao Science Center, campus visits at Macau University of Science and Technology (MUST), a walk by Museu de Macau, and warm meals and round-table conversations with scholars and peers."
+    ],
+    "storyZh": [
+      "2026 年 10 月的澳门之行，是与兰老师正式结缘的重要节点。",
+      "借着担任「第二届国际低空经济标准研讨会暨 IEEE CTSoc 低空经济国际标准论坛」志愿者的契机，一路跟随兰老师穿梭于澳门科学馆会场与澳门科技大学（MUST）校园交流；会后又一同漫步澳门博物馆、围坐葡式餐桌与茶叙圆桌，在学术探讨之外留下了难忘而温暖的同行记忆。"
+    ],
+    "highlights": [
+      "Volunteered at the 2nd International Symposium on Low-Altitude Economy Standards & IEEE CTSoc Forum at Macao Science Center",
+      "Visited Macau University of Science and Technology (MUST) Faculty of Innovation Engineering with Prof. Lan and teammates",
+      "Shared campus walks at Museu de Macau, local Portuguese dining, and a round-table gathering with visiting scholars"
+    ],
+    "highlightsZh": [
+      "在澳门科学馆参与第二届国际低空经济标准研讨会暨 IEEE CTSoc 低空经济国际标准论坛志愿服务",
+      "同行走访澳门科技大学（MUST）创新工程学院，留下珍贵合影",
+      "会后同游澳门博物馆，并在葡式餐厅与圆桌茶叙中近距离聆听师长交流"
+    ],
+    "gallery": [
+      {
+        "src": "/experience/graduate/grad-2026-10-prof-lan-macao/01.webp",
+        "alt": "Group photo with Prof. Lan and classmates inside Macau University of Science and Technology (MUST)",
+        "altZh": "在澳门科技大学（MUST）与兰老师及同学们合影",
+        "caption": "Campus visit at Macau University of Science and Technology (MUST)",
+        "captionZh": "澳门科技大学（MUST）交流留影",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/experience/graduate/grad-2026-10-prof-lan-macao/02.webp",
+        "alt": "Group photo outdoors in front of Museu de Macau with Prof. Lan and peers",
+        "altZh": "在澳门博物馆（Museu de Macau）门前与兰老师及伙伴们合影",
+        "caption": "Afternoon stop in front of Museu de Macau",
+        "captionZh": "澳门博物馆（Museu de Macau）前合影",
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "src": "/experience/graduate/grad-2026-10-prof-lan-macao/03.webp",
+        "alt": "Dinner around a red-and-white checkered tablecloth at a brick-walled Portuguese restaurant in Macao",
+        "altZh": "在澳门砖墙葡式餐厅红白格子餐桌前与兰老师共进晚餐",
+        "caption": "Portuguese dinner together in Macao",
+        "captionZh": "澳门葡式餐桌上的轻松小聚",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/experience/graduate/grad-2026-10-prof-lan-macao/04.webp",
+        "alt": "Round-table gathering with Prof. Lan, visiting professors, and peers at The Seasons in Macao",
+        "altZh": "在圆桌茶叙中与兰老师、国内外师长及同学们合影",
+        "caption": "Round-table conversation with Prof. Lan and visiting scholars",
+        "captionZh": "圆桌茶叙与师长交流留念",
+        "width": 1600,
+        "height": 1200
+      }
+    ]
+  },
+  {
+    "id": "grad-2026-09-airdome-badminton",
+    "date": "2026-09",
+    "category": "milestone",
+    "title": "First Visit to the Air-Dome Badminton Hall",
+    "titleZh": "初探气膜羽毛球馆",
+    "subtitle": "Stepping under an air-supported white vaulted dome for a badminton session in September 2026",
+    "subtitleZh": "2026 年 9 月第一次走进气膜结构羽毛球馆打球，感受通透开阔的穹顶球场",
+    "badges": [
+      "GRAD",
+      "SPORT",
+      "LIFE"
+    ],
+    "cover": {
+      "src": "/experience/graduate/grad-2026-09-airdome-badminton/cover.webp",
+      "alt": "Interior of an air-supported dome badminton hall with arched white ceiling, deep blue side walls, and emerald-green courts",
+      "altZh": "白色拱形气膜穹顶下的羽毛球馆，深蓝墙面映衬翠绿标准球场与木地板",
+      "caption": "Inside the air-supported dome badminton hall — wide, pillar-free courts under soft indirect lighting",
+      "captionZh": "气膜穹顶下无柱开阔的标准羽毛球场与柔和漫反射灯光",
+      "width": 1600,
+      "height": 1200
+    },
+    "story": [
+      "Visited an air-supported dome badminton hall for the very first time in September 2026.",
+      "The pillar-free arched membrane ceiling, diffused overhead bounce lighting, and crisp green courts on hardwood floors gave the evening rally a surprisingly spacious, futuristic atmosphere — a great way to unwind after classes and lab hours."
+    ],
+    "storyZh": [
+      "2026 年 9 月，第一次走进气膜结构的羽毛球馆打球。",
+      "挑高无柱的白色拱形气膜顶棚配上柔和的漫反射照明、深蓝围墙与木地板上的标准绿胶球场，空间感既科幻又通透——是课业与实验之余畅快出汗的难忘初体验。"
+    ]
+  },
+  {
+    "id": "grad-2026-09-macao-fireworks",
+    "date": "2026-09",
+    "category": "milestone",
+    "title": "Macao International Fireworks Night",
+    "titleZh": "澳门国际烟花节之夜",
+    "subtitle": "An autumn evening by Macao Tower, Sai Van Bridge, and Nam Van Lake watching fireworks bloom with friends",
+    "subtitleZh": "初秋夜访澳门旅游塔与南湾湖畔，与好友同行在西湾大桥与横琴夜色间看烟花盛放",
+    "location": "Macao · Nam Van & Macao Tower",
+    "locationZh": "澳门 · 南湾湖畔 & 澳门旅游塔",
+    "badges": [
+      "GRAD",
+      "MACAO",
+      "NIGHT"
+    ],
+    "cover": {
+      "src": "/experience/graduate/grad-2026-09-macao-fireworks/cover.webp",
+      "alt": "Crimson and gold fireworks bursting beside Macao Tower and Sai Van Bridge against the night sky",
+      "altZh": "澳门旅游塔与西湾大桥夜色中，金红烟花次第盛放",
+      "caption": "Fireworks blooming beside Macao Tower and Sai Van Bridge",
+      "captionZh": "澳门旅游塔与西湾大桥上空绽放的金红烟火",
+      "width": 1440,
+      "height": 810
+    },
+    "story": [
+      "Spent an early-autumn night in September 2026 along the Macao waterfront with friends for the Macao International Fireworks Display.",
+      "From crimson and golden-amber bursts beside Macao Tower and Sai Van Bridge to silver-blue sparks drifting across Nam Van Lake, we lingered by the railings opposite the glowing Hengqin skyline — a vivid, unhurried evening at the start of the new semester."
+    ],
+    "storyZh": [
+      "2026 年 9 月初秋，和朋友相约来到澳门海滨与南湾湖畔，现场打卡澳门国际烟花节。",
+      "从澳门旅游塔与西湾大桥旁升腾的金红、琥珀色烟火，到迎面落下的银蓝色星雨；沿着南湾海滨步道一路散步留影、遥望对岸灯火通明的琴澳夜色，在刚开启的新学期里留下一场松弛又明亮的夜晚记忆。"
+    ],
+    "gallery": [
+      {
+        "src": "/experience/graduate/grad-2026-09-macao-fireworks/01.webp",
+        "alt": "Golden-amber fireworks glowing next to Macao Tower and the illuminated arches of Sai Van Bridge",
+        "altZh": "澳门旅游塔与泛着蓝光的西湾大桥桥拱旁，金色烟花如星幕铺开",
+        "caption": "Golden bursts mirrored over the bridge lights",
+        "captionZh": "西湾大桥灯光与琥珀色烟火交映",
+        "width": 1440,
+        "height": 810
+      },
+      {
+        "src": "/experience/graduate/grad-2026-09-macao-fireworks/02.webp",
+        "alt": "Over-the-shoulder view watching silver-blue fireworks light up the Macao waterfront crowd",
+        "altZh": "站在海滨人群中仰望夜空盛开的银蓝色烟花背影",
+        "caption": "Looking up at silver-blue bursts from the waterfront",
+        "captionZh": "在海边人群中静静仰望银蓝烟花绽放",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/experience/graduate/grad-2026-09-macao-fireworks/03.webp",
+        "alt": "Waterfront night selfie with two friends beside Nam Van Lake",
+        "altZh": "南湾湖畔夜色下与两位好友的合影留念",
+        "caption": "Friends by Nam Van Lake after the show",
+        "captionZh": "南湾湖畔与好友夜游合影",
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "src": "/experience/graduate/grad-2026-09-macao-fireworks/04.webp",
+        "alt": "Evening portrait along the Nam Van promenade beneath streetlamps",
+        "altZh": "南湾海滨步道灯光下的夜晚留影",
+        "caption": "Walking along the Nam Van promenade",
+        "captionZh": "漫步南湾路标旁的夜色街景",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/experience/graduate/grad-2026-09-macao-fireworks/05.webp",
+        "alt": "Full-length night portrait by the waterfront railing with the blue-lit skyline reflecting across the channel",
+        "altZh": "海滨护栏前留影，身后是对岸湛蓝摩天楼群与水面流光",
+        "caption": "Across the channel from the glowing blue skyline",
+        "captionZh": "海滨护栏前与对岸湛蓝城市天际线合影",
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "src": "/experience/graduate/grad-2026-09-macao-fireworks/06.webp",
+        "alt": "Half-length waterfront night portrait against sparkling skyscraper reflections",
+        "altZh": "抱臂站在江岸栏杆前，身后是倒映水面的城市灯火",
+        "caption": "Night breeze by the water",
+        "captionZh": "晚风与水面灯火间的定格",
+        "width": 1600,
+        "height": 1200
+      }
+    ]
+  }
+]

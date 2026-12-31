@@ -3,12 +3,214 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { BriefStore } from "../../lib/brief-types";
-import { useLocale } from "../../lib/i18n";
+import type { GraduateEntry } from "../../lib/graduate-types";
+import { useLocale, type Locale } from "../../lib/i18n";
 import type { MakeDiyItem } from "../../projects/make-essay";
 import { ShowcaseDocument } from "../../projects/UniversityShowcase";
 import { BriefDocument } from "../BriefDocument";
 import { ZoomableFrame } from "../ImageLightbox";
 import type { CssdaProjectItem } from "./catalog";
+
+function GraduateArticle({
+	entry,
+	section,
+	locale,
+	highlightsLabel,
+	galleryLabel,
+}: {
+	entry: GraduateEntry;
+	section: string;
+	locale: Locale;
+	highlightsLabel: string;
+	galleryLabel: string;
+}) {
+	const zh = locale === "zh";
+	const title = zh ? entry.titleZh || entry.title : entry.title;
+	const subtitle = zh ? entry.subtitleZh || entry.subtitle : entry.subtitle;
+	const location = zh ? entry.locationZh || entry.location : entry.location;
+	const story = zh
+		? entry.storyZh.length
+			? entry.storyZh
+			: entry.story
+		: entry.story.length
+			? entry.story
+			: entry.storyZh;
+	const highlights = zh
+		? entry.highlightsZh?.length
+			? entry.highlightsZh
+			: entry.highlights
+		: entry.highlights?.length
+			? entry.highlights
+			: entry.highlightsZh;
+	const coverCaption = zh
+		? entry.cover.captionZh || entry.cover.caption
+		: entry.cover.caption;
+	const coverAlt = zh ? entry.cover.altZh || entry.cover.alt : entry.cover.alt;
+	const gallery = entry.gallery ?? [];
+
+	return (
+		<article className="mx-auto max-w-[46rem] px-6 py-10 sm:px-10 sm:py-12">
+			<div className="flex flex-wrap items-center gap-2.5 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-[#6E6D68]">
+				<span className="h-[2px] w-5 bg-[#D5C7EA]" />
+				<span>{section}</span>
+				{location ? (
+					<>
+						<span className="text-[#1E1E1E]/25">·</span>
+						<span>{location}</span>
+					</>
+				) : null}
+			</div>
+
+			<h3 className="mt-4 text-[1.7rem] font-extrabold leading-tight tracking-[-0.025em] text-[#1E1E1E] sm:text-[1.95rem]">
+				{title}
+			</h3>
+
+			{subtitle ? (
+				<p className="mt-2.5 text-[0.96rem] leading-relaxed text-[#6E6D68]">
+					{subtitle}
+				</p>
+			) : null}
+
+			<div className="mt-4 flex flex-wrap items-center gap-2">
+				{entry.badges.map((badge) => (
+					<span
+						key={badge}
+						className="border border-[#1E1E1E]/14 bg-[#E1DDD3]/45 px-2.5 py-0.5 font-mono text-[0.58rem] font-bold uppercase tracking-[0.16em] text-[#1E1E1E]"
+					>
+						{badge}
+					</span>
+				))}
+			</div>
+
+			{/* Crisp full-width cover figure (click to zoom) */}
+			<figure className="mt-8 overflow-hidden border border-[#1E1E1E]/10 bg-[#E1DDD3]/55">
+				<ZoomableFrame
+					image={{
+						src: entry.cover.src,
+						alt: coverAlt,
+						width: entry.cover.width,
+						height: entry.cover.height,
+						caption: coverCaption,
+					}}
+					className="block w-full"
+				>
+					<div className="relative aspect-[16/10] w-full overflow-hidden">
+						<Image
+							src={entry.cover.src}
+							alt={coverAlt}
+							fill
+							sizes="(max-width: 760px) 100vw, 740px"
+							className="object-cover transition duration-700 hover:scale-[1.02]"
+						/>
+					</div>
+				</ZoomableFrame>
+				{coverCaption ? (
+					<figcaption className="flex items-baseline gap-2.5 bg-[#F4F3EF] px-4 py-3 text-[0.74rem] text-[#6E6D68]">
+						<span className="h-[2px] w-3.5 shrink-0 translate-y-[-0.2em] bg-[#D5C7EA]" />
+						<span>{coverCaption}</span>
+					</figcaption>
+				) : null}
+			</figure>
+
+			{/* Narrative story */}
+			<div className="mt-8 space-y-4">
+				{story.map((para, idx) => (
+					<p
+						key={`${entry.id}-p-${idx}`}
+						className="text-[0.96rem] leading-[1.85] text-[#3A3936]"
+					>
+						{para}
+					</p>
+				))}
+			</div>
+
+			{/* Optional key highlights / awards / takeaways */}
+			{highlights && highlights.length > 0 ? (
+				<div className="mt-8 border-l-2 border-[#1E1E1E] bg-[#E1DDD3]/42 px-5 py-4">
+					<p className="text-[0.6rem] font-extrabold uppercase tracking-[0.22em] text-[#6E6D68]">
+						{highlightsLabel}
+					</p>
+					<ul className="mt-3 space-y-2">
+						{highlights.map((item) => (
+							<li
+								key={item}
+								className="flex gap-3 text-[0.9rem] leading-[1.7] text-[#1E1E1E]"
+							>
+								<span className="mt-[0.65em] h-1.5 w-1.5 shrink-0 bg-[#1E1E1E]" />
+								<span>{item}</span>
+							</li>
+						))}
+					</ul>
+				</div>
+			) : null}
+
+			{/* Adaptive multi-photo gallery (click any photo to zoom) */}
+			{gallery.length > 0 ? (
+				<div className="mt-10">
+					<p className="mb-4 flex items-center gap-2.5 text-[0.62rem] font-bold uppercase tracking-[0.22em] text-[#6E6D68]">
+						<span className="h-[2px] w-4 bg-[#D5C7EA]" />
+						<span>{galleryLabel}</span>
+					</p>
+					<div
+						className={
+							gallery.length === 1
+								? "grid grid-cols-1 gap-5"
+								: "grid grid-cols-1 gap-5 sm:grid-cols-2"
+						}
+					>
+						{gallery.map((photo, idx) => {
+							const pAlt = zh ? photo.altZh || photo.alt : photo.alt;
+							const pCap = zh ? photo.captionZh || photo.caption : photo.caption;
+							const wideFirst = gallery.length >= 3 && gallery.length % 2 === 1 && idx === 0;
+							return (
+								<figure
+									key={`${photo.src}-${idx}`}
+									className={`overflow-hidden border border-[#1E1E1E]/10 bg-[#E1DDD3]/55 ${
+										wideFirst ? "sm:col-span-2" : ""
+									}`}
+								>
+									<ZoomableFrame
+										image={{
+											src: photo.src,
+											alt: pAlt,
+											width: photo.width,
+											height: photo.height,
+											caption: pCap,
+										}}
+										className="block w-full"
+									>
+										<div
+											className={`relative w-full overflow-hidden ${
+												gallery.length === 1 || wideFirst
+													? "aspect-[16/10]"
+													: "aspect-[4/3]"
+											}`}
+										>
+											<Image
+												src={photo.src}
+												alt={pAlt}
+												fill
+												sizes={
+													gallery.length === 1 || wideFirst ? "740px" : "360px"
+												}
+												className="object-cover transition duration-500 hover:scale-[1.03]"
+											/>
+										</div>
+									</ZoomableFrame>
+									{pCap ? (
+										<figcaption className="bg-[#F4F3EF] px-3.5 py-2.5 text-[0.72rem] text-[#6E6D68]">
+											{pCap}
+										</figcaption>
+									) : null}
+								</figure>
+							);
+						})}
+					</div>
+				</div>
+			) : null}
+		</article>
+	);
+}
 
 function DiyGrid({
 	items,
@@ -244,7 +446,15 @@ export function CssdaProjectModal({
 					className="cssda-reader-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain"
 				>
 					<div key={project.id} className="cssda-fade-glide">
-						{hasBriefDoc ? (
+						{project.kind === "graduate" && project.graduateEntry ? (
+							<GraduateArticle
+								entry={project.graduateEntry}
+								section={project.section}
+								locale={locale}
+								highlightsLabel={t("cssda.graduate.highlights")}
+								galleryLabel={t("cssda.graduate.gallery")}
+							/>
+						) : hasBriefDoc ? (
 							<BriefDocument doc={briefs[project.id]} />
 						) : project.showcase ? (
 							<ShowcaseDocument
